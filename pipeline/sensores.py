@@ -9,16 +9,18 @@ import cenario
 
 NOS_SENSORIADOS = ("floriano_kennedy", "kennedy_xv", "kennedy_muricy", "xv_floriano", "muricy_perneta")
 INICIO, FIM = "17:30", "18:30"  # hora inicial inclusiva e final exclusiva
-SENSORES_POR_NO = 4             # laços indutivos: 2 faixas por sentido
-POSICOES_MONTANTE = 7           # 2º grupo de laços a ~50 m da linha de parada (7 veículos à frente)
+SENSORES_POR_NO = 4             # laços indutivos: 2 faixas por sentido (parada + 80 m a montante)
+POSICOES_MONTANTE = 11          # 2º grupo de laços a ~80 m da linha de parada (≈ 11 veículos × 7,5 m)
 COMPRIMENTO_VEIC_M = 7.5
 MINIMO_PAYLOADS = 240
 
 
-def _estado_laço(indice, veiculos_por_faixa, posicao, velocidade_livre_kmh, rng):
-    """Laço `indice` (1 a 4): ocupado quando a fila alcança a sua posição dentro da faixa (veículos)."""
+def _estado_laço(indice, veiculos_por_faixa, posicao, rng):
+    """Laço `indice` (1 a 4): ocupado quando a fila alcança a sua posição dentro da faixa (veículos).
+    Conforme o contrato de dados (Arquitetura, seção 5.1), `vehicle_speed_kmh` vale 0,0 quando `free`.
+    """
     ocupado = veiculos_por_faixa >= posicao or (veiculos_por_faixa > posicao - 1 and rng.random() < veiculos_por_faixa - posicao + 1)
-    velocidade = rng.uniform(0.0, 15.0) if ocupado else min(cenario.V_LIVRE_KMH, velocidade_livre_kmh * rng.uniform(0.9, 1.15))
+    velocidade = rng.uniform(0.0, 15.0) if ocupado else 0.0
     return {"sensor_id": f"sensor_indutivo_lane_{indice}", "state": "occupied" if ocupado else "free",
             "vehicle_speed_kmh": round(velocidade, 1)}
 
@@ -35,11 +37,12 @@ def gerar(serie_, emissoes_por_janela, rng):
             no = por_janela[t_janela]["cenarios"]["to_be"][no_id]
             fila = no["kpis"]["fila_m"] * rng.uniform(0.9, 1.1)
             faixas = no["aproximacoes"][0]["faixas"]
-            veiculos_por_faixa = fila / COMPRIMENTO_VEIC_M / faixas
+            # `fila_m` (de `trafego.fila_maxima_m`) já expressa a fila máxima por faixa em metros.
+            veiculos_por_faixa = fila / COMPRIMENTO_VEIC_M
             sensores = []
             for i in range(1, SENSORES_POR_NO + 1):
-                posicao = ((i - 1) // faixas) * POSICOES_MONTANTE + (i - 1) % faixas + 1
-                sensores.append(_estado_laço(i, veiculos_por_faixa, posicao, no["kpis"]["velocidade_kmh"], rng))
+                posicao = ((i - 1) // faixas) * POSICOES_MONTANTE + 1
+                sensores.append(_estado_laço(i, veiculos_por_faixa, posicao, rng))
             hora = cenario.horario(t_min)
             payloads.append({
                 "timestamp": f"{cenario.DIA_SINTETICO}T{hora}:00Z",

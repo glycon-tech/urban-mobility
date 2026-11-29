@@ -30,7 +30,7 @@ comparação.
 | Contagens | `contagens_vpd.csv`, com 16 trechos monitorados, e `malha_viaria.geojson` com a rede esquemática |
 | Sensores | `sensores.jsonl`, com 300 payloads de sensores de 5 interseções (1 por minuto, das 17:30 h às 18:30 h), no contrato do manual do projeto |
 | Telemetria | `telemetria_onibus.csv`, com 480 linhas de telemetria GPS dos ônibus no estilo da URBS (pico da tarde, observada no As-Is) |
-| Painel (`dashboard/`) | `index.html`, `app.js`, `estilo.css` e `dados.js` (gerado): rede e interseções, tráfego e ambiente As-Is × To-Be, sensores, calibração GEH, marcos e arquitetura |
+| Painel (`dashboard/`) | `index.html`, `app.js`, `estilo.css` e `dados.js` (gerado): rede, interseções/BRT e controladores simulados, ambiente As-Is × To-Be (+ ônibus elétricos), sensores, calibração GEH e arquitetura |
 | Documentação (`docs/`) | 5 documentos em Markdown (índice abaixo) |
 
 ## Estrutura de pastas

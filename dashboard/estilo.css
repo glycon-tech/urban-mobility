@@ -1231,6 +1231,7 @@ body[data-modo="comparar"] .tabela .td-cenario-as_is, body[data-modo="comparar"]
 .semaforo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; padding: 7px 0; background: #080c11; border: 1px solid var(--borda-forte); border-radius: 22px; }
 .luz { width: 14px; height: 14px; border-radius: 50%; background: #26303b; border: 1px solid #3b4859; }
 .luz-verde { background: var(--ok); border-color: #9af0bb; box-shadow: 0 0 12px rgba(75, 216, 139, .65); }
+.luz-amarela { background: var(--atencao); border-color: #ffe29a; box-shadow: 0 0 12px rgba(243, 185, 74, .6); }
 .luz-vermelha { background: var(--critico); border-color: #ffb1ab; opacity: .65; }
 .semaforo-leitura { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 .semaforo-leitura strong { font-size: 13px; }

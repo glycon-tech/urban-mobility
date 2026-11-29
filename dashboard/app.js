@@ -114,12 +114,12 @@
 
   /* Posição de cada laço indutivo dentro da aproximação sensoriada. O payload não carrega essa
      informação (os campos são os do contrato); vem de pipeline/sensores.py: laços 1 e 2, um por
-     faixa, na linha de parada; laços 3 e 4, a ~50 m a montante. */
+     faixa, na linha de parada; laços 3 e 4, a ~80 m a montante (coincidindo com o limite de fila). */
   const POSICAO_LACO = {
     1: 'linha de parada',
     2: 'linha de parada',
-    3: '≈ 50 m a montante',
-    4: '≈ 50 m a montante',
+    3: '≈ 80 m a montante',
+    4: '≈ 80 m a montante',
   };
 
   /* ───────────────────────── Utilidades ───────────────────────── */
@@ -1636,7 +1636,7 @@
           const menor = Math.min(...valores);
           const maior = Math.max(...valores);
           return el('tr', null,
-            th(ROTULO_NO[id].referencia || ROTULO_NO[id].mapa, 'row'),
+            th(ROTULO_NO[id].curto + (ROTULO_NO[id].referencia ? ` (${ROTULO_NO[id].referencia})` : ''), 'row'),
             ...valores.map((v) => el('td', { class: `num-celula${v === menor ? ' td-melhor' : v === maior ? ' td-pior' : ''}`, text: num(v, 1) })));
         })),
       );
@@ -1959,39 +1959,65 @@
     const id = noDaSimulacao();
     const janela = estado.janela;
     const c = faseNo(id);
-    const plano = planoNo(id, 'plano_tobe_pico');
     const reg = registroNo(janela, 'to_be', id);
+    const ciclo = Math.max(1, campoNo(reg, 'ciclo_s', janela, 'to_be', id));
+    const va = campoNo(reg, 'verde_a_s', janela, 'to_be', id);
+    const vb = campoNo(reg, 'verde_b_s', janela, 'to_be', id);
+    const entreverdes = Math.max(0, (ciclo - va - vb) / 2);
     const fila = campoNo(reg, 'fila_m', janela, 'to_be', id);
     const saturacao = campoNo(reg, 'x_grau_sat', janela, 'to_be', id);
     const faseA = exigir(c.fases.a, `controle.nos[${id}].fases.a`);
     const faseB = exigir(c.fases.b, `controle.nos[${id}].fases.b`);
     const segundo = simuladorControle ? simuladorControle.segundo : 0;
-    const ciclo = Math.max(1, plano.ciclo);
-    const dentro = segundo % ciclo;
-    const faseAtiva = dentro < plano.a ? 'a' : 'b';
-    const restante = faseAtiva === 'a' ? plano.a - dentro : ciclo - dentro;
-    const pressaoA = Math.max(0, fila * (faseAtiva === 'a' ? 1.15 : 0.85));
-    const pressaoB = Math.max(0, fila * (faseAtiva === 'b' ? 1.15 : 0.85));
-    const prioridade = c.onibus_priorizados_dia > 0 && id !== 'xv_floriano' && id !== 'muricy_perneta';
+    const dentro = segundo % Math.max(1, Math.round(ciclo));
+    let luzA, luzB, tituloFase, detalheFase, faseAtiva, fracA, fracB;
+    if (dentro < va) {
+      luzA = 'verde'; luzB = 'vermelha'; faseAtiva = 'a';
+      tituloFase = 'Fase A ativa';
+      detalheFase = `${faseA} · ${num(Math.max(0, va - dentro), 1)} s de verde restantes`;
+      const p = va > 0 ? dentro / va : 0;
+      fracA = 1 - 0.75 * p; fracB = 0.25 + 0.75 * p;
+    } else if (dentro < va + entreverdes) {
+      luzA = 'amarela'; luzB = 'vermelha'; faseAtiva = null;
+      tituloFase = 'Entreverdes (A → B)';
+      detalheFase = `amarelo + limpeza · ${num(Math.max(0, va + entreverdes - dentro), 1)} s restantes`;
+      fracA = 0.25; fracB = 1.0;
+    } else if (dentro < va + entreverdes + vb) {
+      luzA = 'vermelha'; luzB = 'verde'; faseAtiva = 'b';
+      tituloFase = 'Fase B ativa';
+      const decorridoB = dentro - va - entreverdes;
+      detalheFase = `${faseB} · ${num(Math.max(0, vb - decorridoB), 1)} s de verde restantes`;
+      const p = vb > 0 ? decorridoB / vb : 0;
+      fracA = 0.25 + 0.75 * p; fracB = 1 - 0.75 * p;
+    } else {
+      luzA = 'vermelha'; luzB = 'amarela'; faseAtiva = null;
+      tituloFase = 'Entreverdes (B → A)';
+      detalheFase = `amarelo + limpeza · ${num(Math.max(0, ciclo - dentro), 1)} s restantes`;
+      fracA = 1.0; fracB = 0.25;
+    }
+    const eqPico = (fila / 7.5) * 2;
+    const prioridade = c.onibus_priorizados_dia > 0 && NOS_CORREDOR.includes(id);
+    const pressaoA = Math.max(0, eqPico * fracA + (prioridade ? 2 : 0));
+    const pressaoB = Math.max(0, eqPico * fracB * (vb / Math.max(1, va)));
     limpar(painel);
     painel.append(
       el('div', { class: 'simulador-meta' },
         el('span', { class: 'tag tag-simulado', text: `Nó: ${ROTULO_NO[id].curto}` }),
-        el('span', { class: 'mono', text: `ciclo ${num(ciclo, 0)} s · t = ${num(dentro, 0)} s` }),
+        el('span', { class: 'mono', text: `ciclo ${num(ciclo, 0)} s (${num(va, 0)}/${num(vb, 0)} s + ${num(entreverdes * 2, 0)} s entreverdes) · t = ${num(dentro, 0)} s` }),
       ),
       el('div', { class: 'semaforo-linha' },
         el('div', { class: `semaforo ${faseAtiva === 'a' ? 'semaforo-a' : 'semaforo-b'}` },
-          el('span', { class: `luz ${faseAtiva === 'a' ? 'luz-verde' : 'luz-vermelha'}` }),
-          el('span', { class: `luz ${faseAtiva === 'b' ? 'luz-verde' : 'luz-vermelha'}` })),
+          el('span', { class: `luz luz-${luzA}` }),
+          el('span', { class: `luz luz-${luzB}` })),
         el('div', { class: 'semaforo-leitura' },
-          el('strong', { text: `Fase ${faseAtiva.toUpperCase()} ativa` }),
-          el('span', { text: `${faseAtiva === 'a' ? faseA : faseB} · ${num(Math.max(0, restante), 1)} s restantes` }),
+          el('strong', { text: tituloFase }),
+          el('span', { text: detalheFase }),
           el('span', { class: prioridade ? 'sim-prioridade ativa' : 'sim-prioridade', text: prioridade ? 'Prioridade BRT disponível' : 'Sem prioridade BRT nesta interseção' })),
       ),
       el('div', { class: 'pressao-grid' },
         el('div', { class: `pressao-card ${faseAtiva === 'a' ? 'ativa' : ''}` }, el('span', { text: 'Pressão A' }), el('strong', { text: `${num(pressaoA, 1)} veíc.-eq.` }), el('small', { text: faseA })),
         el('div', { class: `pressao-card ${faseAtiva === 'b' ? 'ativa' : ''}` }, el('span', { text: 'Pressão B' }), el('strong', { text: `${num(pressaoB, 1)} veíc.-eq.` }), el('small', { text: faseB })),
-        el('div', { class: 'pressao-card' }, el('span', { text: 'Fila medida' }), el('strong', { text: `${num(fila, 1)} m` }), el('small', { text: `saturação ${num(saturacao, 2)}` })),
+        el('div', { class: 'pressao-card' }, el('span', { text: 'Fila por faixa' }), el('strong', { text: `${num(fila, 1)} m` }), el('small', { text: `saturação ${num(saturacao, 2)}` })),
       ),
     );
   }
@@ -2235,56 +2261,6 @@
         );
       })),
     );
-  }
-
-  /* ───────────────────────── Marcos CDIO ───────────────────────── */
-
-  function montarMarcos() {
-    const lista = $('marcos-lista');
-    for (const [i, m] of D.marcos.entries()) {
-      const caminho = `marcos[${i}]`;
-      lista.append(el('li', { class: 'marco', style: `--i:${i}` },
-        el('div', { class: 'marco-cab' },
-          el('p', { class: 'marco-fase' }, el('span', { class: 'marco-id', text: exigir(m.id, `${caminho}.id`) }), ' · ', exigir(m.fase_cdio, `${caminho}.fase_cdio`)),
-          el('span', { class: 'tag tag-simulado', text: exigir(m.status, `${caminho}.status`) })),
-        el('h3', { class: 'marco-titulo', text: exigir(m.titulo, `${caminho}.titulo`) }),
-        el('p', { class: 'marco-rotulo', text: 'Objetivo' }),
-        el('p', { class: 'marco-texto', text: exigir(m.objetivo, `${caminho}.objetivo`) }),
-        el('p', { class: 'marco-rotulo', text: 'Atividades' }),
-        el('ul', { class: 'marco-lista' }, exigir(m.atividades, `${caminho}.atividades`).map((a, k) => el('li', { text: exigir(a, `${caminho}.atividades[${k}]`) }))),
-        el('p', { class: 'marco-rotulo', text: 'Entregável' }),
-        el('p', { class: 'marco-texto', text: exigir(m.entregavel, `${caminho}.entregavel`) }),
-        el('p', { class: 'marco-rotulo', text: 'Evidências' }),
-        el('dl', { class: 'marco-evidencias' }, exigir(m.evidencias, `${caminho}.evidencias`).flatMap((e, k) => [
-          el('dt', { text: exigir(e.rotulo, `${caminho}.evidencias[${k}].rotulo`) }),
-          el('dd', { class: 'mono', text: valorEvidencia(exigir(e.valor, `${caminho}.evidencias[${k}].valor`), `${caminho}.evidencias[${k}].valor`) }),
-        ])),
-        el('a', { class: 'marco-link', href: exigir(m.docs, `${caminho}.docs`), text: 'Abrir documento' }, el('span', { 'aria-hidden': 'true', text: ' ↗' })),
-      ));
-    }
-  }
-
-  /* Evidência numérica de um marco, sempre em pt-BR (vírgula decimal, ponto nos milhares, sinal −).
-     Um número mantém as casas decimais que traz; a string "a → b" de dois números é formatada
-     nas duas pontas (o pipeline a escreve com ponto), conservando as casas escritas ("20.0" → "20,0").
-     Outras strings passam como estão. */
-  function valorEvidencia(valor, caminho) {
-    if (typeof valor === 'number') return numExato(valor, caminho);
-    if (typeof valor === 'string') {
-      const m = /^(-?\d+(?:\.\d+)?)\s*→\s*(-?\d+(?:\.\d+)?)$/.exec(valor);
-      if (m) return `${numExato(Number(m[1]), caminho, m[1])} → ${numExato(Number(m[2]), caminho, m[2])}`;
-      return valor;
-    }
-    throw new Error(`Tipo inesperado em ${caminho}: ${typeof valor}`);
-  }
-
-  /* escrito: o número como veio no texto, quando a contagem de casas deve seguir o que está escrito. */
-  function numExato(valor, caminho, escrito = null) {
-    if (typeof valor !== 'number' || !Number.isFinite(valor)) throw new Error(`Número finito esperado em ${caminho}; recebido ${valor}.`);
-    // 15 algarismos significativos descartam o ruído da representação binária (26.55 → "26.55")
-    const texto = escrito !== null ? escrito : String(Math.abs(Number(valor.toPrecision(15))));
-    const casas = texto.includes('e') ? 6 : (texto.split('.')[1] || '').length;
-    return (valor < 0 ? '−' : '') + num(Math.abs(valor), casas);
   }
 
   /* ───────────────────────── Arquitetura ───────────────────────── */

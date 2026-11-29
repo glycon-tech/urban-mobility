@@ -27,8 +27,10 @@ def l_aeq(q_vph, p_pesados_pct, v_kmh, atraso_s):
             + 10 * math.log10(1 + 15 / D_M) + 10 * math.log10(1 + atraso_s / D_ATRASO_REF_S))
 
 
-# Hipótese do cenário com ônibus elétricos: abaixo de ~50 km/h o ruído de um ônibus é dominado pelo motor,
-# e o ônibus elétrico fica próximo de um veículo leve. Os ônibus convertidos saem do termo de pesados.
+# Hipótese incremental do cenário com ônibus elétricos: em velocidades urbanas (< 50 km/h) o ruído de
+# um ônibus a diesel é dominado pelo motor, e ao convertê-lo para elétrico sua emissão sonora aproxima-se
+# da de um veículo leve. Subtrai-se exatamente a parcela convertida (4 p.p.) sobre a linha de base do M2
+# (18 %), isolando o efeito acústico da substituição da frota diesel.
 P_PESADOS_ELETRICO_PCT = emissoes.P_PESADOS_PCT - emissoes.ONIBUS_CONVERTIDOS_PCT
 
 

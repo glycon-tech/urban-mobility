@@ -39,8 +39,8 @@ varia −21,4 % e −26,7 %, o tempo de viagem −13,4 % e −13,2 % e a velocid
 ficam dentro da faixa de plausibilidade definida na especificação. A vazão quase não muda (+0,22 % na manhã e +0,00 %
 na tarde), porque a demanda é a mesma nos dois cenários; o ganho está no tempo perdido por veículo, não no número de
 veículos atendidos. O maior ganho está em `xv_floriano`, onde o split fixo reservava verde à Rua XV de Novembro
-(atraso −51,0 %). Em `floriano_kennedy`, o nó mais carregado, a fila máxima sobe 12,4 % na manhã: o verde da Av. Mal.
-Floriano Peixoto encurta no plano de Webster e a prioridade BRT fica inibida em 7 das 10 janelas do pico. Para os
+(atraso −51,0 %). Em `floriano_kennedy`, o nó mais carregado, a fila máxima sobe 12,4 % na manhã: o ciclo ótimo de
+Webster cresce de 90 s para até 114,72 s (alongando o tempo de vermelho nos dois eixos) e a prioridade BRT fica inibida em 7 das 10 janelas do pico. Para os
 ônibus, o atraso médio no dia útil cai de 16,42 para 7,28 s (−55,7 %) e, no pico da manhã, de 19,40 para 14,07 s
 (−27,5 %), com 1.264,06 ônibus priorizados. No dia útil, o CO₂ varia −5,5 % (43.721,5 para 41.305,4 kg), CO e NOx −6,8 %
 e a energia dos elétricos +0,0 %. O L_eq médio dos nós varia de 69,06 para 68,20 dB(A) no pico da tarde (0,86 dB em
@@ -277,7 +277,7 @@ Leitura:
 - **`kennedy_muricy`** fica inibida nas 4 janelas centrais do pico da manhã (07:00 h, 07:15 h, 07:30 h, 07:45 h),
   quando a fila da Alameda Dr. Muricy chega a 95,0 m, e fica ativa o pico da tarde inteiro.
 - **`floriano_kennedy`** é o caso difícil. A Av. Mal. Floriano Peixoto tem demanda alta (1.300 veíc/h por sentido na
-  hora-pico), o plano de Webster reduz o verde do eixo B e a fila transversal passa de 80 m em 7 das 10 janelas da
+  hora-pico); embora seu verde suba no plano de Webster (de 30 s para 46,05 s às 07:30 h), o ciclo cresce de 90 s para 114,72 s, alongando o tempo de vermelho (60 s → 68,7 s) e fazendo a fila transversal passar de 80 m em 7 das 10 janelas da
   manhã. Com a prioridade inibida, o atraso do ônibus nesse nó sobe de 19,40 para 23,21 s (+19,7 %) na média do pico.
   Na janela das 07:30 h, a espera do ônibus vai de 9,80 para 14,69 s (+49,9 %) em `controle.json`.
 
@@ -408,7 +408,7 @@ volume de carros.**
 | Atraso, fila e tempo de viagem caem em quase todos os nós | o split passa a seguir a demanda de cada janela, em vez de um valor fixo | o ganho principal vem de dar verde a quem precisa, não da prioridade de ônibus |
 | O maior ganho está em `xv_floriano` (−51,0 % de atraso) | o split 39/39 do As-Is tratava a Rua XV de Novembro como igual à Av. Mal. Floriano Peixoto | onde o split fixo é mais desigual à demanda, o ganho é maior |
 | O menor ganho está em `kennedy_muricy` (−8,4 %) | dois eixos de demanda alta e prioridade inibida em 4 janelas | nós equilibrados têm pouca margem para redistribuir verde |
-| A fila sobe 12,4 % em `floriano_kennedy` na manhã | o verde do eixo Floriano encurta no plano de Webster | o KPI fila máxima não melhora em todo nó; a média da rede melhora |
+| A fila sobe 12,4 % em `floriano_kennedy` na manhã | o ciclo ótimo de Webster cresce (até 114,72 s), alongando o vermelho nos dois eixos | o KPI fila máxima não melhora em todo nó; a média da rede melhora |
 | O atraso do ônibus sobe 19,7 % em `floriano_kennedy` na manhã | prioridade inibida por fila transversal acima de 80 m em 7 janelas | a regra de inibição precisa ser revista para nós com via transversal carregada |
 | A vazão não muda | mesma demanda nos dois cenários e só uma aproximação limitada por capacidade | o benefício é tempo por veículo, não capacidade adicional |
 | A proporção de paradas sobe | ciclos mais curtos, mais trocas de fase por hora | efeito contrário às emissões, parcialmente compensado pelo atraso menor |

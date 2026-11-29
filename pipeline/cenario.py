@@ -118,7 +118,7 @@ TRACADOS_MALHA = (
      "nos": ("kennedy_muricy", "muricy_perneta", "muricy_tourinho")},
     {"id": "mariano_tourinho", "nome": "Av. Mário Tourinho / Rua Mariano Torres",
      "vpd": VPD_EIXOS["Av. Mário Tourinho / Rua Mariano Torres"], "corredor_brt": False,
-     "nos": ("tourinho_mariano", "muricy_tourinho")},
+     "nos": ("muricy_tourinho", "tourinho_mariano", "floriano_mariano")},
     {"id": "xv", "nome": "Calçadão da Rua XV de Novembro",
      "vpd": VPD_EIXOS["Rua XV de Novembro"], "corredor_brt": False,
      "nos": ("floriano_mariano", "xv_candido", "kennedy_xv")},

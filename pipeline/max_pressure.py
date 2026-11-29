@@ -57,20 +57,27 @@ def _poisson(rng, media):
 
 
 def _chegadas(no, aprox, inicio_s, fim_s, rng):
-    """Lista de (instante, é_ônibus) das chegadas numa aproximação entre inicio_s e fim_s (s do dia)."""
+    """Lista de (instante, é_ônibus) das chegadas numa aproximação entre inicio_s e fim_s (s do dia).
+
+    Assim como em `trafego.py`, os ônibus do corredor fazem parte da demanda `demanda_vph` da aproximação;
+    o restante do fluxo corresponde aos veículos gerais.
+    """
     corredor = no["corredor_brt"] and aprox["via"] == VIA_CORREDOR
     chegadas = []
     for t in range(inicio_s, fim_s):
         t_min = t // 60
-        taxa = cenario.demanda_vph(aprox, cenario.perfil(t_min)) / 3600
-        chegadas.extend((t, False) for _ in range(_poisson(rng, taxa)))
-        if corredor and rng.random() < cenario.onibus_por_h(t_min) / 3600:
-            chegadas.append((t, True))
+        taxa_total = cenario.demanda_vph(aprox, cenario.perfil(t_min)) / 3600
+        taxa_onibus = cenario.onibus_por_h(t_min) / 3600 if corredor else 0.0
+        taxa_carros = max(0.0, taxa_total - taxa_onibus)
+        chegadas.extend((t, False) for _ in range(_poisson(rng, taxa_carros)))
+        if taxa_onibus > 0:
+            chegadas.extend((t, True) for _ in range(_poisson(rng, taxa_onibus)))
     return chegadas
 
 
 class _Aproximacao:
     def __init__(self, aprox, chegadas):
+        self.id = aprox["id"]
         self.eixo = aprox["eixo"]
         self.faixas = aprox["faixas"]
         self.via = aprox["via"]
@@ -101,7 +108,7 @@ class _Aproximacao:
 def _plano_por_janela(no, t):
     t_min = t // 60
     inicio_janela = t_min - (t_min - cenario.minutos_do_dia("06:00")) % cenario.JANELA_MIN
-    return controle.plano_tobe(no, cenario.perfil(inicio_janela))
+    return controle.plano_tobe(no, cenario.perfil(inicio_janela + cenario.JANELA_MIN / 2))
 
 
 class _Ciclico:
@@ -142,14 +149,14 @@ class _MaxPressure:
         self.verde_desde, self.perdendo_s, self.extensao_ate = None, 0, None
 
     def _prioridade(self, t, aproximacoes):
-        """Fase do corredor e instante do ônibus que pede prioridade agora, se houver."""
+        """Fase do corredor e identificador (aproximação, instante) do ônibus que pede prioridade agora."""
         if not self.no["corredor_brt"]:
             return None, None
         for ap in aproximacoes:
             if ap.via == VIA_CORREDOR:
                 instante = ap.proximo_onibus(t)
-                if instante is not None and (ap.via, instante) not in self.priorizados:
-                    return ap.eixo, (ap.via, instante)
+                if instante is not None and (ap.id, instante) not in self.priorizados:
+                    return ap.eixo, (ap.id, instante)
         return None, None
 
     def fase(self, t, aproximacoes):
@@ -169,8 +176,9 @@ class _MaxPressure:
         if fase_brt is not None:
             fila_transversal = max((ap.fila_m() for ap in aproximacoes if ap.eixo != fase_brt), default=0)
             if fila_transversal <= controle.FILA_TRANSVERSAL_MAX_M:
-                if fase_brt == self.atual and self.extensao_ate is None:
-                    self.extensao_ate = min(t + EXTENSAO_BRT_S, self.verde_desde + VERDE_MAX_S + EXTENSAO_BRT_S)
+                teto_verde = self.verde_desde + VERDE_MAX_S
+                if fase_brt == self.atual and self.extensao_ate is None and t < teto_verde:
+                    self.extensao_ate = min(t + EXTENSAO_BRT_S, teto_verde)
                     self.priorizados.add(onibus)
                     self.priorizacoes += 1
                 elif fase_brt != self.atual and decorrido >= VERDE_MIN_S:
