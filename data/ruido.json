@@ -15,6 +15,10 @@
     "to_be": {
      "pico_manha": 69.08,
      "pico_tarde": 68.77
+    },
+    "to_be_eletrico": {
+     "pico_manha": 67.98,
+     "pico_tarde": 67.69
     }
    }
   },
@@ -29,6 +33,10 @@
     "to_be": {
      "pico_manha": 66.53,
      "pico_tarde": 66.29
+    },
+    "to_be_eletrico": {
+     "pico_manha": 65.52,
+     "pico_tarde": 65.29
     }
    }
   },
@@ -43,6 +51,10 @@
     "to_be": {
      "pico_manha": 71.37,
      "pico_tarde": 70.79
+    },
+    "to_be_eletrico": {
+     "pico_manha": 70.24,
+     "pico_tarde": 69.66
     }
    }
   },
@@ -57,6 +69,10 @@
     "to_be": {
      "pico_manha": 67.54,
      "pico_tarde": 67.23
+    },
+    "to_be_eletrico": {
+     "pico_manha": 66.5,
+     "pico_tarde": 66.19
     }
    }
   },
@@ -71,6 +87,10 @@
     "to_be": {
      "pico_manha": 70.58,
      "pico_tarde": 70.1
+    },
+    "to_be_eletrico": {
+     "pico_manha": 69.45,
+     "pico_tarde": 68.99
     }
    }
   },
@@ -85,6 +105,10 @@
     "to_be": {
      "pico_manha": 66.53,
      "pico_tarde": 66.3
+    },
+    "to_be_eletrico": {
+     "pico_manha": 65.52,
+     "pico_tarde": 65.3
     }
    }
   },
@@ -99,6 +123,10 @@
     "to_be": {
      "pico_manha": 68.54,
      "pico_tarde": 68.27
+    },
+    "to_be_eletrico": {
+     "pico_manha": 67.46,
+     "pico_tarde": 67.2
     }
    }
   },
@@ -113,6 +141,10 @@
     "to_be": {
      "pico_manha": 68.13,
      "pico_tarde": 67.88
+    },
+    "to_be_eletrico": {
+     "pico_manha": 67.06,
+     "pico_tarde": 66.82
     }
    }
   }

@@ -1471,3 +1471,14 @@ body[data-modo="comparar"] .tabela .td-cenario-as_is, body[data-modo="comparar"]
   }
   .secao, .marco { opacity: 1; transform: none; }
 }
+
+/* Cenário extra: To-Be + ônibus elétricos */
+.td-cenario-eletrico { color: var(--ok); }
+.tabela#eletrificacao-tabela .td-cenario-as_is { color: #c7d2df; font-weight: 500; }
+.tabela#eletrificacao-tabela .td-cenario-to_be { color: #62d7f7; font-weight: 500; }
+.tabela#eletrificacao-tabela .td-cenario-eletrico { font-weight: 600; }
+.lista-hipoteses { margin: 14px 0 0; padding-left: 18px; color: var(--texto-3); font-size: 0.8rem; line-height: 1.55; }
+
+/* Controladores simulados */
+.tabela .td-melhor { color: var(--ok); font-weight: 600; }
+.tabela .td-pior { color: var(--critico); }

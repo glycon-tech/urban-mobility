@@ -38,7 +38,7 @@ que é substituto.
 | # | Requisito do manual | Componente da arquitetura | Artefato neste projeto |
 |---|---------------------|---------------------------|------------------------|
 | R1 | **Simulação microscópica:** criação e calibração da rede viária no SUMO ou AnyLogic, importando dados geográficos (GIS) e de fluxo | Camada 1 (fontes), camada 2 (ingestão), camada 3 (simulação) | `data/malha_viaria.geojson`, `data/contagens_vpd.csv`, `data/kpis.json` (chave `calibracao_geh`); descrito em [M1](./m1-diagnostico.md) e [M2](./m2-cenario-base.md) |
-| R2 | **Controle algorítmico via API (TraCI/Python):** algoritmos em Python pela interface TraCI para controle dinâmico de semáforos, com atuação pela ocupação das vias em tempo real | Camada 4 (controle) + camada 5 (sensoriamento virtual) | `pipeline/controle.py`; algoritmo na [seção 7](#7-algoritmo-de-controle); detalhamento em [M3](./m3-controle-e-sensoriamento.md) |
+| R2 | **Controle algorítmico via API (TraCI/Python):** algoritmos em Python pela interface TraCI para controle dinâmico de semáforos, com atuação pela ocupação das vias em tempo real | Camada 4 (controle) + camada 5 (sensoriamento virtual) | `pipeline/controle.py`; `pipeline/max_pressure.py` (controlador segundo a segundo, sem TraCI); algoritmo na [seção 7](#7-algoritmo-de-controle); detalhamento em [M3](./m3-controle-e-sensoriamento.md) |
 | R2a | **Priorização semafórica para ônibus do sistema BRT** | Camada 4 (regra de prioridade BRT) + tópico `…/brt` | Tópico `curitiba/quad/{intersection_id}/brt`; chave `controle.nos[*].onibus_priorizados_dia` em `kpis.json` |
 | R3 | **Pipeline de dados (analytics):** consumo de dados abertos da URBS (itinerários e telemetria de ônibus) | Camada 1 + camada 2 + camada 7 | `data/telemetria_onibus.csv`; módulos `sensores.py` e `executar.py` |
 | R3a | **Painel interativo simples** para exibição em tempo real dos KPIs do tráfego (tempo de viagem, filas, atraso médio) | Camada 8 (apresentação) | [`dashboard/index.html`](../dashboard/index.html) alimentado por `dashboard/dados.js` |
@@ -205,7 +205,7 @@ minuto para a faixa das 17:30 às 18:30, nos nós do corredor Kennedy mais `xv_f
 | Rede viária | `netconvert` a partir de OSM/IPPUC | grafos de 9 interseções com coordenadas aproximadas |
 | Simulação microscópica | SUMO | modelo de filas + fórmulas de Webster (`trafego.py`) |
 | Interface de controle | TraCI (Python) | não é utilizada; `controle.py` gera planos por janela |
-| Controle adaptativo | max-pressure em tempo real | split e ciclo de Webster por janela + efeito de prioridade BRT |
+| Controle adaptativo | max-pressure em tempo real | nos KPIs: split e ciclo de Webster por janela + efeito de prioridade BRT; o max-pressure com prioridade BRT roda segundo a segundo, por nó, em `max_pressure.py` (seção 7.6) |
 | Broker MQTT | Eclipse Mosquitto local | não é instanciado; tópicos e payloads ficam definidos e materializados |
 | Sensores IoT | Wokwi / Node-RED | 4 laços indutivos virtuais por nó |
 | Emissões | PHEMlight / HBEFA do SUMO | modelo cinemático simplificado, com classes no estilo HBEFA |
@@ -504,7 +504,8 @@ A CADA PASSO DE SIMULAÇÃO (dt):
   verde_mínimo = VERDE_MIN (VERDE_MIN_CICLISTA na fase de ciclistas)
 
   se verde_decorrido >= verde_mínimo:
-      se pressao[fase_atual] < max(pressao[f], f ≠ atual) durante GAP_OUT s consecutivos:
+      se pressao[fase_atual] <= LIMIAR_GAP_OUT e pressao[fase_atual] < max(pressao[f], f ≠ atual)
+         durante GAP_OUT s consecutivos:            # a fase atual esvaziou e há demanda esperando
           trocar para a fase de maior pressão; zerar as esperas acumuladas servidas
       senão se verde_decorrido >= VERDE_MAX:
           trocar para a fase de segunda maior pressão
@@ -519,7 +520,7 @@ A CADA PASSO DE SIMULAÇÃO (dt):
 |-----------|-------|--------|
 | Verde mínimo | 15 s | tempo mínimo de verde antes de qualquer decisão |
 | Verde máximo | 60 s | teto do verde estendido por pressão ou por prioridade |
-| *Gap-out* | 3 s | tempo consecutivo com pressão inferior à concorrente que dispara a troca |
+| *Gap-out* | 3 s | tempo consecutivo com a fase atual esvaziada (pressão ≤ 2 equivalentes e menor que a concorrente) que dispara a troca |
 | ETA para prioridade | < 20 s | janela em que um ônibus do corredor dispara a prioridade |
 | Extensão por prioridade | até +10 s | acréscimo de verde quando o ônibus está na aproximação em verde |
 | Limite de fila transversal | 80 m | inibe a prioridade se a via transversal já estiver saturada |
@@ -543,6 +544,28 @@ de Webster `C0 = (1,5·L + 5) / (1 − Σy)`, limitado a 60–120 s, mais o efei
 corredor Kennedy. O plano As-Is é de tempo fixo: ciclo de 90 s, 12 s de tempo perdido por ciclo, 2 fases
 (eixo A / eixo B) e split fixo por nó ao longo do dia (por exemplo, 48/30 s). Os parâmetros e fórmulas do mock
 estão em [M2](./m2-cenario-base.md) e a implementação do controlador em [M3](./m3-controle-e-sensoriamento.md).
+
+### 7.6 Simulação segundo a segundo dos controladores
+
+Os KPIs do painel continuam vindo do plano por janela (seção 7.5). Para mostrar o algoritmo funcionando,
+[`pipeline/max_pressure.py`](../pipeline/max_pressure.py) executa os controladores um segundo de cada vez em cada nó
+veicular e em cada pico: chegadas de Poisson na demanda do perfil horário (ônibus do corredor à parte),
+descarga no fluxo de saturação durante o verde e 6 s de entreverdes por troca. Os controladores recebem
+**exatamente as mesmas chegadas**, então a diferença entre eles vem só do controle. Saída em
+[`controle_simulado.json`](../data/controle_simulado.json) e no painel, seção 02.
+
+| Controlador | O que faz |
+|-------------|-----------|
+| Tempo fixo (As-Is) | plano legado de 90 s por nó |
+| Webster por janela | o plano do To-Be do mock, recalculado a cada 15 min |
+| Max-pressure com *gap-out* + prioridade BRT | o algoritmo da seção 7.2 com os parâmetros da seção 7.3 |
+| Max-pressure puro | primeira versão da regra: troca quando a pressão concorrente passa a atual por 3 s, sem *gap-out* nem BRT |
+
+A versão pura ficou na comparação porque mostra por que a regra de *gap-out* existe: perto da saturação
+(Praça Zacarias no pico da manhã) ela troca de fase a cada poucos segundos, perde capacidade nos entreverdes e
+fica pior que o tempo fixo. Com *gap-out*, o max-pressure tem o menor atraso médio da rede nos dois picos e
+reduz o atraso dos ônibus do corredor. Limitação: é um modelo de fila por nó, sem propagação de fila entre
+cruzamentos; o passo seguinte é o mesmo controlador no SUMO via TraCI.
 
 ## 8. Decisões técnicas e trade-offs
 
@@ -577,7 +600,7 @@ estão em [M2](./m2-cenario-base.md) e a implementação do controlador em [M3](
 |-----------------|-----------------------|-----------------------------------|-----------|
 | 1. Rigor técnico e calibração (30 %) | O modelo As-Is foi validado estatisticamente com o índice GEH? | `calibracao.py` calcula `GEH = sqrt(2(M−C)²/(M+C))` para 16 trechos e aplica o critério `GEH < 5` com aprovação mínima de 85 % | `kpis.json` → `calibracao_geh`; [M2](./m2-cenario-base.md) |
 | 1. Rigor técnico e calibração (30 %) | As premissas físicas de consumo e emissão correspondem a dados consolidados? | Premissas declaradas: fluxo de saturação de 1800 veíc/h/faixa, fórmulas de Webster, classes no estilo HBEFA/PHEMlight (responsabilidade compartilhada com Mecânica) | [M2](./m2-cenario-base.md); seção 4.4 |
-| 2. Qualidade da solução (30 %) | Os algoritmos de controle gerenciam o fluxo dinamicamente? | Max-pressure por aproximação, decidido a cada fim de verde mínimo, com *gap-out* e teto de verde (seção 7) | `pipeline/controle.py`; [M3](./m3-controle-e-sensoriamento.md) |
+| 2. Qualidade da solução (30 %) | Os algoritmos de controle gerenciam o fluxo dinamicamente? | Max-pressure com *gap-out*, teto de verde e prioridade BRT, executado segundo a segundo contra tempo fixo e Webster com as mesmas chegadas (seção 7.6) | `pipeline/max_pressure.py`; `controle_simulado.json`; [M3](./m3-controle-e-sensoriamento.md) |
 | 2. Qualidade da solução (30 %) | A arquitetura de comunicação IoT/MQTT é estruturada corretamente? | Tópicos hierárquicos por interseção, QoS e retenção definidos por tipo de fluxo, contrato com JSON Schema (seções 5 e 6) | seções 5 e 6; [M3](./m3-controle-e-sensoriamento.md) |
 | 2. Qualidade da solução (30 %) | Há integração e prioridade para transporte público e mobilidade ativa? | Prioridade BRT por ETA, com inibição por fila transversal; *pedestrian recall* e fase de ciclistas (seção 7.4) | `kpis.json` → `brt`, `controle` |
 | 3. Análise de impacto ambiental (20 %) | As provas de redução de CO₂, poeiras e ruído são sólidas? | Computação fornece a base quantitativa: fluxo, velocidade, atraso e paradas por aproximação e janela, nos dois cenários; a modelagem física é de Mecânica | `kpis.json` → `emissoes`, `ruido`; [M4](./m4-operacao.md) |

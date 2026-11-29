@@ -15,6 +15,7 @@ import acustica
 import calibracao
 import cenario
 import emissoes
+import max_pressure
 import publicar
 import sensores
 import trafego
@@ -35,7 +36,7 @@ def verificar_sanity(kpis_pico):
 def imprimir_resumo(kpis_pico, sanity, calibracao_geh, forcados, emissoes_cenarios, ruido, n_payloads):
     rotulos = {"tempo_viagem_s": "Tempo de viagem (s)", "fila_m": "Fila máxima (m)",
                "atraso_s": "Atraso médio (s/veíc)", "velocidade_kmh": "Velocidade média (km/h)"}
-    print(f"=== Resumo As-Is vs To-Be (dados sintéticos, seed fixo) ===")
+    print("=== Resumo As-Is vs To-Be (dados sintéticos, seed fixo) ===")
     tudo_dentro = True
     for pico_id, por_cenario in kpis_pico.items():
         print(f"\n{cenario.PICOS[pico_id]['nome']} ({cenario.PICOS[pico_id]['inicio']}–{cenario.PICOS[pico_id]['fim']})")
@@ -58,6 +59,19 @@ def imprimir_resumo(kpis_pico, sanity, calibracao_geh, forcados, emissoes_cenari
     print(f"  CO₂ do dia útil: {dia_as_is['co2_kg']:.0f} kg → {dia_to_be['co2_kg']:.0f} kg ({co2_var:+.1f} %)")
     print(f"  L_eq médio dos nós no pico da tarde: {media_leq('as_is'):.1f} → {media_leq('to_be'):.1f} dB(A) "
           f"(limite NBR 10151: {acustica.LIMITE_NBR10151_DBA} dB(A))")
+    eletrico = emissoes.CENARIO_ELETRICO
+    dia_el = emissoes_cenarios[eletrico]["dia"]
+    print(f"\n=== Cenário extra: {emissoes.CENARIO_ELETRICO_NOME} (mesmo tráfego do To-Be) ===")
+    for chave, rotulo, casas in (("co2_kg", "CO₂ no escapamento (kg)", 0), ("nox_kg", "NOx (kg)", 1),
+                                 ("pm25_kg", "PM2,5 (kg)", 2), ("energia_kwh", "Energia elétrica (kWh)", 0)):
+        a, t, e = dia_as_is[chave], dia_to_be[chave], dia_el[chave]
+        extra = f" ({trafego.variacao_percentual(a, e):+.1f} % vs As-Is)" if a else ""
+        print(f"  {rotulo:<26} {a:9.{casas}f} → {t:9.{casas}f} → {e:9.{casas}f}{extra}")
+    co2_total = lambda d: d["co2_kg"] + d["co2_indireto_kg"]
+    print(f"  {'CO₂ total c/ rede (kg)':<26} {co2_total(dia_as_is):9.0f} → {co2_total(dia_to_be):9.0f} → "
+          f"{co2_total(dia_el):9.0f} ({trafego.variacao_percentual(co2_total(dia_as_is), co2_total(dia_el)):+.1f} % vs As-Is)")
+    print(f"  {'L_eq médio, pico da tarde':<26} {media_leq('as_is'):9.1f} → {media_leq('to_be'):9.1f} → "
+          f"{media_leq(eletrico):9.1f} dB(A)")
     print("\n=== L_eq por nó, As-Is → To-Be (dB(A); esperado: redução de 0,2 a 1,7 dB) ===")
     subiram = []
     for pico_id, pico in cenario.PICOS.items():
@@ -75,6 +89,16 @@ def imprimir_resumo(kpis_pico, sanity, calibracao_geh, forcados, emissoes_cenari
     return tudo_dentro
 
 
+def imprimir_simulacao_controle(simulacao):
+    print("\n=== Controladores simulados segundo a segundo (média da rede; mesmas chegadas para todos) ===")
+    for pico_id, pico in simulacao["picos"].items():
+        print(f"  {cenario.PICOS[pico_id]['nome']}")
+        for c in simulacao["controladores"]:
+            r = pico["rede"][c["id"]]
+            print(f"    {c['nome']:<44} atraso {r['atraso_medio_s']:5.1f} s/veíc · ônibus {r['atraso_onibus_s']:5.1f} s"
+                  f" · fila máx. média {r['fila_max_m']:5.0f} m")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Pipeline de dados mock do CPS de mobilidade do Quadrilátero Central.")
     parser.add_argument("--seed", type=int, default=cenario.SEED_PADRAO, help="semente aleatória (padrão 42)")
@@ -90,14 +114,17 @@ def main(argv=None):
     payloads = sensores.gerar(serie_, emissoes_por_janela, random.Random(f"{args.seed}:sensores"))
     telemetria = cenario.telemetria_onibus(serie_, random.Random(f"{args.seed}:telemetria"))
     sanity = verificar_sanity(kpis_pico)
+    simulacao_controle = max_pressure.calcular(str(args.seed))
 
     saida = publicar.RAIZ / args.saida
     publicar.publicar(saida=saida, seed=args.seed, serie_=serie_, kpis_pico=kpis_pico, calibracao=calibracao_geh,
                       linhas_contagens=linhas_contagens, emissoes_por_janela=emissoes_por_janela,
                       emissoes_cenarios=emissoes_cenarios, leq_por_pico=leq_por_pico,
-                      payloads=payloads, telemetria=telemetria, sanity=sanity)
+                      payloads=payloads, telemetria=telemetria, sanity=sanity,
+                      simulacao_controle=simulacao_controle)
     tudo_dentro = imprimir_resumo(kpis_pico, sanity, calibracao_geh, forcados, emissoes_cenarios,
                                   publicar.ruido_dados(leq_por_pico), len(payloads))
+    imprimir_simulacao_controle(simulacao_controle)
     print(f"\nArquivos gerados em {publicar.PASTA_DADOS} e em {saida}")
     if not tudo_dentro:
         print("SANITY REPROVADO: alguma melhora do To-Be ficou fora da faixa plausível da seção 3.2.", file=sys.stderr)

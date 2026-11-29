@@ -12291,7 +12291,8 @@
       "pm10_kg": 0.0,
       "energia_kwh": 1517.23
      }
-    }
+    },
+    "co2_indireto_kg": 74.69
    },
    "pico_manha": {
     "co2_kg": 8793.2,
@@ -12374,7 +12375,8 @@
       "pm10_kg": 0.0,
       "energia_kwh": 287.02
      }
-    }
+    },
+    "co2_indireto_kg": 14.13
    },
    "pico_tarde": {
     "co2_kg": 6590.62,
@@ -12457,7 +12459,8 @@
       "pm10_kg": 0.0,
       "energia_kwh": 219.91
      }
-    }
+    },
+    "co2_indireto_kg": 10.83
    }
   },
   "to_be": {
@@ -12542,7 +12545,8 @@
       "pm10_kg": 0.0,
       "energia_kwh": 1517.86
      }
-    }
+    },
+    "co2_indireto_kg": 74.73
    },
    "pico_manha": {
     "co2_kg": 8247.49,
@@ -12625,7 +12629,8 @@
       "pm10_kg": 0.0,
       "energia_kwh": 287.64
      }
-    }
+    },
+    "co2_indireto_kg": 14.16
    },
    "pico_tarde": {
     "co2_kg": 6168.43,
@@ -12708,8 +12713,282 @@
       "pm10_kg": 0.0,
       "energia_kwh": 219.92
      }
-    }
+    },
+    "co2_indireto_kg": 10.83
+   }
+  },
+  "to_be_eletrico": {
+   "dia": {
+    "co2_kg": 32162.26,
+    "co_kg": 503.58,
+    "nox_kg": 38.05,
+    "pm25_kg": 1.43,
+    "pm10_kg": 1.94,
+    "energia_kwh": 7939.55,
+    "veiculo_km": 116758.125,
+    "por_classe": {
+     "carro_gasolina": {
+      "co2_kg": 13612.68,
+      "co_kg": 207.93,
+      "nox_kg": 5.2,
+      "pm25_kg": 0.16,
+      "pm10_kg": 0.26,
+      "energia_kwh": 0.0
+     },
+     "carro_flex": {
+      "co2_kg": 6727.75,
+      "co_kg": 100.07,
+      "nox_kg": 3.43,
+      "pm25_kg": 0.09,
+      "pm10_kg": 0.14,
+      "energia_kwh": 0.0
+     },
+     "moto": {
+      "co2_kg": 1670.11,
+      "co_kg": 155.95,
+      "nox_kg": 1.95,
+      "pm25_kg": 0.13,
+      "pm10_kg": 0.26,
+      "energia_kwh": 0.0
+     },
+     "van_diesel": {
+      "co2_kg": 4559.54,
+      "co_kg": 7.8,
+      "nox_kg": 11.05,
+      "pm25_kg": 0.65,
+      "pm10_kg": 0.78,
+      "energia_kwh": 0.0
+     },
+     "caminhao_diesel": {
+      "co2_kg": 4073.23,
+      "co_kg": 5.85,
+      "nox_kg": 15.59,
+      "pm25_kg": 0.39,
+      "pm10_kg": 0.47,
+      "energia_kwh": 0.0
+     },
+     "carro_hibrido": {
+      "co2_kg": 1518.95,
+      "co_kg": 25.99,
+      "nox_kg": 0.83,
+      "pm25_kg": 0.02,
+      "pm10_kg": 0.03,
+      "energia_kwh": 0.0
+     },
+     "carro_eletrico": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 350.27
+     },
+     "onibus_diesel": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 0.0
+     },
+     "onibus_eletrico": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 7589.28
+     }
+    },
+    "co2_indireto_kg": 317.58
+   },
+   "pico_manha": {
+    "co2_kg": 6425.09,
+    "co_kg": 99.53,
+    "nox_kg": 7.52,
+    "pm25_kg": 0.28,
+    "pm10_kg": 0.38,
+    "energia_kwh": 1504.6,
+    "veiculo_km": 22126.5,
+    "por_classe": {
+     "carro_gasolina": {
+      "co2_kg": 2724.46,
+      "co_kg": 41.1,
+      "nox_kg": 1.03,
+      "pm25_kg": 0.03,
+      "pm10_kg": 0.05,
+      "energia_kwh": 0.0
+     },
+     "carro_flex": {
+      "co2_kg": 1346.78,
+      "co_kg": 19.78,
+      "nox_kg": 0.68,
+      "pm25_kg": 0.02,
+      "pm10_kg": 0.03,
+      "energia_kwh": 0.0
+     },
+     "moto": {
+      "co2_kg": 333.4,
+      "co_kg": 30.82,
+      "nox_kg": 0.39,
+      "pm25_kg": 0.03,
+      "pm10_kg": 0.05,
+      "energia_kwh": 0.0
+     },
+     "van_diesel": {
+      "co2_kg": 907.38,
+      "co_kg": 1.54,
+      "nox_kg": 2.18,
+      "pm25_kg": 0.13,
+      "pm10_kg": 0.15,
+      "energia_kwh": 0.0
+     },
+     "caminhao_diesel": {
+      "co2_kg": 810.33,
+      "co_kg": 1.16,
+      "nox_kg": 3.08,
+      "pm25_kg": 0.08,
+      "pm10_kg": 0.09,
+      "energia_kwh": 0.0
+     },
+     "carro_hibrido": {
+      "co2_kg": 302.73,
+      "co_kg": 5.14,
+      "nox_kg": 0.16,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.01,
+      "energia_kwh": 0.0
+     },
+     "carro_eletrico": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 66.38
+     },
+     "onibus_diesel": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 0.0
+     },
+     "onibus_eletrico": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 1438.22
+     }
+    },
+    "co2_indireto_kg": 60.18
+   },
+   "pico_tarde": {
+    "co2_kg": 4804.37,
+    "co_kg": 74.59,
+    "nox_kg": 5.64,
+    "pm25_kg": 0.21,
+    "pm10_kg": 0.29,
+    "energia_kwh": 1150.33,
+    "veiculo_km": 16916.62,
+    "por_classe": {
+     "carro_gasolina": {
+      "co2_kg": 2035.11,
+      "co_kg": 30.8,
+      "nox_kg": 0.77,
+      "pm25_kg": 0.02,
+      "pm10_kg": 0.04,
+      "energia_kwh": 0.0
+     },
+     "carro_flex": {
+      "co2_kg": 1006.03,
+      "co_kg": 14.82,
+      "nox_kg": 0.51,
+      "pm25_kg": 0.01,
+      "pm10_kg": 0.02,
+      "energia_kwh": 0.0
+     },
+     "moto": {
+      "co2_kg": 249.37,
+      "co_kg": 23.1,
+      "nox_kg": 0.29,
+      "pm25_kg": 0.02,
+      "pm10_kg": 0.04,
+      "energia_kwh": 0.0
+     },
+     "van_diesel": {
+      "co2_kg": 679.92,
+      "co_kg": 1.15,
+      "nox_kg": 1.64,
+      "pm25_kg": 0.1,
+      "pm10_kg": 0.12,
+      "energia_kwh": 0.0
+     },
+     "caminhao_diesel": {
+      "co2_kg": 607.53,
+      "co_kg": 0.87,
+      "nox_kg": 2.31,
+      "pm25_kg": 0.06,
+      "pm10_kg": 0.07,
+      "energia_kwh": 0.0
+     },
+     "carro_hibrido": {
+      "co2_kg": 226.41,
+      "co_kg": 3.85,
+      "nox_kg": 0.12,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 0.0
+     },
+     "carro_eletrico": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 50.75
+     },
+     "onibus_diesel": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 0.0
+     },
+     "onibus_eletrico": {
+      "co2_kg": 0.0,
+      "co_kg": 0.0,
+      "nox_kg": 0.0,
+      "pm25_kg": 0.0,
+      "pm10_kg": 0.0,
+      "energia_kwh": 1099.58
+     }
+    },
+    "co2_indireto_kg": 46.01
    }
   }
+ },
+ "eletrificacao": {
+  "id": "to_be_eletrico",
+  "base": "to_be",
+  "nome": "To-Be + ônibus elétricos",
+  "descricao": "Mesmo tráfego e mesma sinalização do To-Be, com 100 % dos ônibus a diesel substituídos por ônibus elétricos a bateria. Os elétricos não emitem no escapamento; a energia consumida é convertida em CO₂ indireto pelo fator médio da matriz elétrica brasileira.",
+  "onibus_convertidos_pct_frota": 4.0,
+  "fator_co2_rede_kg_kwh": 0.04,
+  "p_pesados_ruido_pct": {
+   "base": 18.0,
+   "eletrico": 14.0
+  },
+  "hipoteses": [
+   "O tráfego, os planos semafóricos e a prioridade BRT são os do To-Be.",
+   "Todos os ônibus a diesel viram ônibus elétricos a bateria; a participação de ônibus na frota não muda.",
+   "Ônibus elétricos não emitem no escapamento; a energia vira CO₂ indireto pelo fator médio da rede.",
+   "No modelo de ruído, os ônibus convertidos deixam de contar como veículos pesados.",
+   "Não inclui emissões de fabricação das baterias nem o custo da frota e da recarga."
+  ]
  }
 }

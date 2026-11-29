@@ -1591,6 +1591,129 @@
     );
   }
 
+  /* ───────────────────────── Controladores simulados segundo a segundo ───────────────────────── */
+
+  function montarControleSimulado() {
+    const sim = exigir(D.simulacao_controle, 'simulacao_controle');
+    const controladores = exigir(sim.controladores, 'simulacao_controle.controladores');
+    let pico = 'pico_tarde';
+    const segmento = montarSegmento($('controle-simulado-abas'), 'pico-controle', D.meta.janelas_pico.map((p) => ({ id: p.id, rotulo: p.nome.replace('Pico da ', '') })), (id) => {
+      pico = id;
+      desenhar();
+    });
+
+    function desenhar() {
+      segmento.marcar(pico);
+      const dados = exigir(sim.picos[pico], `simulacao_controle.picos.${pico}`);
+      const rede = (cid, chave) => numBruto(exigir(dados.rede[cid], `simulacao_controle.picos.${pico}.rede.${cid}`)[chave], chave);
+      const base = rede('tempo_fixo', 'atraso_medio_s');
+      const tabRede = $('controle-simulado-rede');
+      limpar(tabRede);
+      tabRede.append(
+        el('caption', { class: 'sr-only', text: 'Indicadores da rede por controlador' }),
+        el('thead', null, el('tr', null, th('Controlador', 'col'), th('Atraso médio (s/veíc)', 'col'), th('Atraso dos ônibus (s)', 'col'), th('Fila máxima média (m)', 'col'), th('Δ atraso vs tempo fixo', 'col'))),
+        el('tbody', null, controladores.map((c) => {
+          const a = rede(c.id, 'atraso_medio_s');
+          const d = variacao(base, a);
+          return el('tr', null,
+            th(el('span', { class: 'poluente', text: c.nome }), 'row'),
+            el('td', { class: 'num-celula', text: num(a, 1) }),
+            el('td', { class: 'num-celula', text: num(rede(c.id, 'atraso_onibus_s'), 1) }),
+            el('td', { class: 'num-celula', text: num(rede(c.id, 'fila_max_m'), 0) }),
+            td(el('span', { class: 'chip-local' }, c.id === 'tempo_fixo' ? chip('referência', 'neutro') : chip(pct(d), classeVariacao(d, true)))));
+        })),
+      );
+
+      const tabNos = $('controle-simulado-nos');
+      limpar(tabNos);
+      const nos = D.rede.nos.filter((n) => n.tipo === 'veicular').map((n) => n.id);
+      tabNos.append(
+        el('caption', { class: 'sr-only', text: 'Atraso médio por nó e por controlador' }),
+        el('thead', null, el('tr', null, th('Nó', 'col'), ...controladores.map((c) => th(c.nome, 'col')))),
+        el('tbody', null, nos.map((id) => {
+          const porNo = exigir(dados.nos[id], `simulacao_controle.picos.${pico}.nos.${id}`);
+          const valores = controladores.map((c) => numBruto(porNo[c.id].atraso_medio_s, `${id}.${c.id}`));
+          const menor = Math.min(...valores);
+          const maior = Math.max(...valores);
+          return el('tr', null,
+            th(ROTULO_NO[id].referencia || ROTULO_NO[id].mapa, 'row'),
+            ...valores.map((v) => el('td', { class: `num-celula${v === menor ? ' td-melhor' : v === maior ? ' td-pior' : ''}`, text: num(v, 1) })));
+        })),
+      );
+    }
+    desenhar();
+  }
+
+  /* ───────────────────────── Ambiente: cenário extra com ônibus elétricos ───────────────────────── */
+
+  /* Estático: compara os totais do dia útil e o ruído do pico da tarde nos três cenários. */
+  function montarEletrificacao() {
+    const el_ = exigir(D.eletrificacao, 'eletrificacao');
+    const id = exigir(el_.id, 'eletrificacao.id');
+    const dia = (c) => janelaEmissao(c, 'dia');
+    const co2Total = (c) => numBruto(dia(c).co2_kg, 'co2_kg') + numBruto(exigir(dia(c).co2_indireto_kg, `emissoes.cenarios.${c}.dia.co2_indireto_kg`), 'co2_indireto_kg');
+    const nos = D.rede.nos.filter((n) => n.tipo === 'veicular').map((n) => n.id);
+    const leqMedio = (c) => nos.reduce((soma, n) => soma + leqNo(n, c, 'pico_tarde'), 0) / nos.length;
+    const limite = numBruto(D.ruido.limite_nbr10151_dba, 'ruido.limite_nbr10151_dba');
+    const acima = (c) => nos.filter((n) => leqNo(n, c, 'pico_tarde') > limite).length;
+    const cenarios = [
+      { id: 'as_is', rotulo: nomeCurtoCenario('as_is'), classe: 'td-cenario-as_is' },
+      { id: 'to_be', rotulo: nomeCurtoCenario('to_be'), classe: 'td-cenario-to_be' },
+      { id, rotulo: 'To-Be + elétricos', classe: 'td-cenario-eletrico' },
+    ];
+    const linhas = [
+      { rotulo: 'CO₂ no escapamento', unidade: 'kg/dia', casas: 0, valor: (c) => numBruto(dia(c).co2_kg, 'co2_kg') },
+      { rotulo: 'CO₂ total, com a geração elétrica', unidade: 'kg/dia', casas: 0, valor: co2Total },
+      { rotulo: 'NOx', unidade: 'kg/dia', casas: 1, valor: (c) => numBruto(dia(c).nox_kg, 'nox_kg') },
+      { rotulo: 'PM2,5', unidade: 'kg/dia', casas: 2, valor: (c) => numBruto(dia(c).pm25_kg, 'pm25_kg') },
+      { rotulo: 'PM10', unidade: 'kg/dia', casas: 2, valor: (c) => numBruto(dia(c).pm10_kg, 'pm10_kg') },
+      { rotulo: 'Energia elétrica', unidade: 'kWh/dia', casas: 0, valor: (c) => numBruto(dia(c).energia_kwh, 'energia_kwh'), neutro: true },
+      { rotulo: 'L_eq médio dos nós, pico da tarde', unidade: 'dB(A)', casas: 1, valor: leqMedio, db: true },
+      { rotulo: `Nós acima de ${num(limite, 0)} dB(A), pico da tarde`, unidade: `de ${nos.length}`, casas: 0, valor: acima, neutro: true },
+    ];
+
+    $('eletrificacao-desc').textContent = exigir(el_.descricao, 'eletrificacao.descricao');
+    const variacaoTexto = (l) => {
+      const a = l.valor('as_is');
+      const e = l.valor(id);
+      if (l.db) return chip(deltaDb(e - a), classeVariacao(e - a, true, 0.05), 'Variação contra o As-Is, em dB(A)');
+      if (l.neutro) return chip(`${e - a >= 0 ? '+' : ''}${num(e - a, l.casas)}`, 'neutro', 'Diferença contra o As-Is');
+      const d = variacao(a, e);
+      return chip(pct(d), classeVariacao(d, true), 'Variação contra o As-Is');
+    };
+
+    const tabela = $('eletrificacao-tabela');
+    tabela.append(
+      el('caption', { class: 'sr-only', text: 'Emissões, energia e ruído nos três cenários' }),
+      el('thead', null, el('tr', null, th('Indicador', 'col'), th('Unidade', 'col'),
+        ...cenarios.map((c) => el('th', { scope: 'col', class: `th-cenario ${c.classe}` }, c.rotulo)),
+        el('th', { scope: 'col', class: 'th-delta' }, 'Δ elétricos vs As-Is'))),
+      el('tbody', null, linhas.map((l) => el('tr', null,
+        th(el('span', { class: 'poluente', text: l.rotulo }), 'row'),
+        td(el('span', { class: 'v-un', text: l.unidade })),
+        ...cenarios.map((c) => el('td', { class: `num-celula ${c.classe}`, text: num(l.valor(c.id), l.casas) })),
+        td(el('span', { class: 'chip-local' }, variacaoTexto(l))),
+      ))),
+    );
+
+    const pctCo2 = variacao(co2Total('as_is'), co2Total(id));
+    const pctNox = variacao(dia('as_is').nox_kg, dia(id).nox_kg);
+    const leqE = leqMedio(id);
+    $('eletrificacao-resumo').append(
+      el('div', { class: 'ficha', role: 'listitem' },
+        el('span', { class: 'ficha-rotulo', text: 'CO₂ total do dia útil' }),
+        el('span', { class: 'ficha-valor' }, pct(pctCo2), el('span', { class: 'ficha-nota', text: `contra o As-Is (só semáforo: ${pct(variacao(co2Total('as_is'), co2Total('to_be')))})` }))),
+      el('div', { class: 'ficha', role: 'listitem' },
+        el('span', { class: 'ficha-rotulo', text: 'NOx do dia útil' }),
+        el('span', { class: 'ficha-valor' }, pct(pctNox), el('span', { class: 'ficha-nota', text: 'contra o As-Is; os ônibus a diesel dominam o NOx' }))),
+      el('div', { class: 'ficha', role: 'listitem' },
+        el('span', { class: 'ficha-rotulo', text: 'Ruído no pico da tarde' }),
+        el('span', { class: 'ficha-valor' }, `${num(leqMedio('as_is'), 1)} → ${num(leqE, 1)} dB(A)`,
+          el('span', { class: `ficha-nota${leqE > limite ? ' ficha-nota-critica' : ''}`, text: leqE > limite ? `ainda acima do limite de ${num(limite, 0)} dB(A) em ${acima(id)} de ${nos.length} nós` : 'dentro do limite' }))),
+    );
+    $('eletrificacao-hipoteses').append(...exigir(el_.hipoteses, 'eletrificacao.hipoteses').map((h) => el('li', { text: h })));
+  }
+
   let segmentoClasses = null;
 
   function montarClasses() {
@@ -2374,8 +2497,10 @@
     mapa = criarMapa();
     montarSeries();
     montarBrt();
+    montarControleSimulado();
     montarClasses();
     montarRuido();
+    montarEletrificacao();
     montarSensores();
     montarCalibracao();
     montarArquitetura();

@@ -144,6 +144,23 @@
           </div>
         </div>
       </div>
+
+      <div class="painel" id="controle-simulado">
+        <div class="painel-cab painel-cab-controles">
+          <div>
+            <h3 class="painel-titulo">Controladores simulados segundo a segundo</h3>
+            <p id="controle-simulado-desc" class="painel-desc">Os mesmos carros e ônibus chegam em todos os controladores; a diferença vem só da lógica do semáforo. Modelo de fila por nó, sem interação entre cruzamentos.</p>
+          </div>
+          <div id="controle-simulado-abas" class="segmentado segmentado-pequeno" role="radiogroup" aria-label="Janela de pico da simulação"></div>
+        </div>
+        <div class="tabela-moldura">
+          <table id="controle-simulado-rede" class="tabela"></table>
+        </div>
+        <h4 class="subtitulo">Atraso médio por nó (s/veíc) — o menor de cada linha em destaque</h4>
+        <div class="tabela-moldura">
+          <table id="controle-simulado-nos" class="tabela"></table>
+        </div>
+      </div>
     </section>
 
     <!-- 03 Ambiente -->
@@ -164,6 +181,18 @@
         <div class="tabela-moldura">
           <table id="emissoes-tabela" class="tabela"></table>
         </div>
+      </div>
+
+      <div class="painel" id="eletrificacao">
+        <div class="painel-cab">
+          <h3 class="painel-titulo">Cenário extra — To-Be + ônibus elétricos</h3>
+          <p id="eletrificacao-desc" class="painel-desc"></p>
+        </div>
+        <div id="eletrificacao-resumo" class="fichas" role="list" aria-label="Resumo do cenário com ônibus elétricos"></div>
+        <div class="tabela-moldura">
+          <table id="eletrificacao-tabela" class="tabela"></table>
+        </div>
+        <ul id="eletrificacao-hipoteses" class="lista-hipoteses"></ul>
       </div>
 
       <div class="grade">

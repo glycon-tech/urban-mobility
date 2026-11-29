@@ -106,6 +106,10 @@
     "valor": 1264
    },
    {
+    "rotulo": "Atraso médio no pico da tarde, simulação segundo a segundo: tempo fixo → max-pressure (s/veíc)",
+    "valor": "21.8 → 14.8"
+   },
+   {
     "rotulo": "Espera média de pedestre no calçadão, As-Is → To-Be (s)",
     "valor": "20.0 → 13.9"
    }
@@ -148,6 +152,14 @@
    {
     "rotulo": "L_eq médio dos nós no pico da tarde, To-Be (dB(A))",
     "valor": 68.2
+   },
+   {
+    "rotulo": "CO₂ do dia útil, To-Be + ônibus elétricos vs As-Is (%)",
+    "valor": -26.4
+   },
+   {
+    "rotulo": "L_eq médio dos nós no pico da tarde, To-Be + ônibus elétricos (dB(A))",
+    "valor": 67.1
    }
   ]
  }

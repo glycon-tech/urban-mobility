@@ -27,9 +27,14 @@ def l_aeq(q_vph, p_pesados_pct, v_kmh, atraso_s):
             + 10 * math.log10(1 + 15 / D_M) + 10 * math.log10(1 + atraso_s / D_ATRASO_REF_S))
 
 
-def leq_no(kpis_no):
+# Hipótese do cenário com ônibus elétricos: abaixo de ~50 km/h o ruído de um ônibus é dominado pelo motor,
+# e o ônibus elétrico fica próximo de um veículo leve. Os ônibus convertidos saem do termo de pesados.
+P_PESADOS_ELETRICO_PCT = emissoes.P_PESADOS_PCT - emissoes.ONIBUS_CONVERTIDOS_PCT
+
+
+def leq_no(kpis_no, p_pesados_pct=emissoes.P_PESADOS_PCT):
     """L_eq do nó com a soma energética do ruído residual."""
-    trafego = l_aeq(kpis_no["q_vph"], emissoes.P_PESADOS_PCT, kpis_no["velocidade_kmh"], kpis_no["atraso_s"])
+    trafego = l_aeq(kpis_no["q_vph"], p_pesados_pct, kpis_no["velocidade_kmh"], kpis_no["atraso_s"])
     return 10 * math.log10(10 ** (trafego / 10) + 10 ** (L_RESIDUAL_DBA / 10))
 
 
@@ -44,6 +49,15 @@ def calcular(serie_):
             for no in cenario.nos_veiculares():
                 niveis = [leq_no(linha["cenarios"][cenario_id][no["id"]]["kpis"])
                           for linha in serie_ if linha["t_min"] in janelas]
-                nos[no["id"]] = 10 * math.log10(sum(10 ** (n / 10) for n in niveis) / len(niveis))
+                nos[no["id"]] = _media_energetica(niveis)
             saida[pico_id][cenario_id] = nos
+        saida[pico_id][emissoes.CENARIO_ELETRICO] = {
+            no["id"]: _media_energetica([leq_no(linha["cenarios"][emissoes.CENARIO_ELETRICO_BASE][no["id"]]["kpis"],
+                                                P_PESADOS_ELETRICO_PCT)
+                                         for linha in serie_ if linha["t_min"] in janelas])
+            for no in cenario.nos_veiculares()}
     return saida
+
+
+def _media_energetica(niveis):
+    return 10 * math.log10(sum(10 ** (n / 10) for n in niveis) / len(niveis))

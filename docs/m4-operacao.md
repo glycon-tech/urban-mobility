@@ -117,7 +117,7 @@ No To-Be o verde de ciclistas fica em 20 s, o dobro do mínimo de 10 s previsto 
 
 | Item no projeto | No mock |
 |-----------------|---------|
-| Controlador max-pressure decidido a cada fim de verde mínimo | plano de Webster por janela, sem laço passo a passo |
+| Controlador max-pressure decidido a cada fim de verde mínimo | nos KPIs, plano de Webster por janela; o max-pressure roda segundo a segundo só na comparação de controladores ([Arquitetura, seção 7.6](./arquitetura.md)), com fila por nó |
 | Extensão ou antecipação de verde por ônibus detectado | redução fixa de 60 % no atraso dos ônibus quando a prioridade está ativa |
 | Fila medida pelos laços | fila calculada pela fórmula de fila máxima da janela |
 | *Pedestrian recall* e detecção de ciclistas | verdes fixos maiores para pedestres e ciclistas |
@@ -372,6 +372,35 @@ A redução média por nó, nos dois picos, é de 0,86 dB(A). No pico da manhã 
   premissa do modelo; sem medição de campo não é possível dizer se os valores absolutos correspondem ao Quadrilátero
   Central.
 
+### 6.4 Cenário extra: To-Be + ônibus elétricos
+
+A seção 6.3 mostra que o plano semafórico sozinho reduz pouco as emissões (−5,5 % de CO₂) e o ruído (menos de
+1 dB) e não tira nenhum nó de cima do limite da NBR 10151. O cenário extra testa a medida seguinte: **manter o
+tráfego e a sinalização do To-Be e trocar todos os ônibus a diesel por ônibus elétricos a bateria**. Fonte:
+`emissoes.json` (`cenarios.to_be_eletrico` e `eletrificacao`) e `ruido.json` (`leq_dba.to_be_eletrico`).
+
+| Indicador (dia útil) | As-Is | To-Be | To-Be + elétricos | Elétricos vs As-Is |
+|----------------------|-------|-------|-------------------|--------------------|
+| CO₂ no escapamento (kg) | 43.721 | 41.305 | 32.162 | −26,4 % |
+| CO₂ total, com a geração elétrica (kg) | 43.796 | 41.380 | 32.480 | −25,8 % |
+| NOx (kg) | 85,4 | 79,6 | 38,1 | −55,5 % |
+| PM2,5 (kg) | 2,37 | 2,21 | 1,43 | −39,6 % |
+| Energia elétrica (kWh) | 1.867 | 1.868 | 7.940 | +6.073 kWh |
+| L_eq médio dos nós, pico da tarde (dB(A)) | 69,1 | 68,2 | 67,1 | −1,9 dB |
+| Nós acima de 65 dB(A), pico da tarde | 8 de 8 | 8 de 8 | 8 de 8 | — |
+
+Hipóteses: a participação de ônibus na frota não muda; o CO₂ indireto usa um fator médio de 0,04 kg/kWh para a
+matriz elétrica brasileira (ordem de grandeza, majoritariamente renovável); no modelo de ruído os ônibus
+convertidos deixam de contar como pesados. Não inclui fabricação de baterias, custo de frota nem de recarga.
+
+**Leitura.** Os ônibus a diesel são 4 % dos veículos, mas respondem pela maior parte do NOx e por cerca de um
+quinto do CO₂; eletrificá-los corta quase quatro vezes mais CO₂ do que o semáforo (−9.143 kg contra −2.416 kg por dia). A
+eletrificação tira mais 1,1 dB do ruído, além dos 0,9 dB do semáforo, mas o limite de 65 dB(A) continua estourado em todos os nós: o ruído no Quadrilátero é
+dominado pelo volume de carros, e a medida que falta é reduzir fluxo (prioridade ao transporte coletivo e aos
+modais ativos), não só trocar a tecnologia dos veículos. A conclusão do projeto passa a ser: **o semáforo
+inteligente resolve tráfego; para o ambiente, ele precisa vir junto com a eletrificação da frota e com redução do
+volume de carros.**
+
 ## 7. Interpretação e trade-offs
 
 | Achado | Causa no modelo | Implicação |
@@ -448,7 +477,8 @@ calibrada por nó e o ganho ambiental em ruído é marginal.
 | Prioridade | Trabalho | Resultado esperado |
 |------------|----------|--------------------|
 | Alta | Substituir os VPD ilustrativos por contagens do IPPUC e de campo | calibração GEH real |
-| Alta | Construir a rede no SUMO e implementar o max-pressure via TraCI | validação do controlador passo a passo, com filas entre interseções |
+| Alta | Construir a rede no SUMO e levar o max-pressure (já simulado por nó em `max_pressure.py`) para o TraCI | validação do controlador com filas e propagação entre interseções |
+| Alta | Avaliar a eletrificação dos ônibus com dados de operação da URBS | dimensionar frota, recarga e custo do cenário da seção 6.4 |
 | Alta | Rever a regra de inibição da prioridade BRT | menos inibições em `floriano_kennedy` sem degradar a via transversal |
 | Média | Ingerir a telemetria real dos ônibus da URBS | ETA real como entrada da prioridade |
 | Média | Medir L_eq e ruído residual nos nós de referência | calibrar o modelo acústico |
@@ -461,7 +491,7 @@ calibrada por nó e o ganho ambiental em ruído é marginal.
 |-----------------|-----------------------|----------------------------|-----------|
 | 1. Rigor técnico e calibração (30 %) | O modelo As-Is foi validado estatisticamente com o índice GEH? | A calibração é do [M2](./m2-cenario-base.md); aqui ela é a linha de base da comparação e sua limitação é declarada | `calibracao_geh.json`; pergunta 1 |
 | 1. Rigor técnico e calibração (30 %) | As premissas físicas correspondem a dados consolidados? | Premissas declaradas no M2; os fatores são ilustrativos e os limites ambientais estão na seção 6.3 | `emissoes.json`, `ruido.json` |
-| 2. Qualidade da solução (30 %) | Os algoritmos de controle gerenciam o fluxo dinamicamente? | O To-Be recalcula ciclo e split por janela; o controlador max-pressure está especificado no [M3](./m3-controle-e-sensoriamento.md) | seções 3 e 4; `controle.json` |
+| 2. Qualidade da solução (30 %) | Os algoritmos de controle gerenciam o fluxo dinamicamente? | O To-Be recalcula ciclo e split por janela; o max-pressure com prioridade BRT é executado segundo a segundo e comparado ao tempo fixo e ao Webster ([Arquitetura, seção 7.6](./arquitetura.md)) | seções 3 e 4; `controle.json`; `controle_simulado.json` |
 | 2. Qualidade da solução (30 %) | A arquitetura IoT/MQTT está estruturada corretamente? | Contrato de dados e tópicos na [Arquitetura](./arquitetura.md) e no M3 | `controle.json` → `topicos_mqtt` |
 | 2. Qualidade da solução (30 %) | Há integração e prioridade para transporte público e mobilidade ativa? | Resultado da prioridade BRT por nó e das esperas de pedestres e ciclistas, incluindo o caso em que a prioridade é inibida | seção 5; `brt.json` |
 | 3. Análise de impacto ambiental (20 %) | As provas de redução de CO₂, poeiras e ruído são sólidas? | Reduções quantificadas por pico e por dia, com as dependências do modelo e a leitura honesta do ruído | seção 6; `emissoes.json`, `ruido.json` |

@@ -42,11 +42,13 @@ FILA_TRANSVERSAL_MAX_M = 80.0      # prioridade inibida acima desta fila na via 
 ALGORITMO = (
     "Max-pressure por aproximação: a cada fim de verde mínimo (15 s) soma-se a fila (em veículos-"
     "equivalentes, ônibus = 3) das aproximações de cada fase, com pedestres e ciclistas pela espera "
-    "acumulada; serve-se a fase de maior pressão, estendida até o gap-out de 3 s (máximo de 60 s). "
+    "acumulada; a fase atual segue enquanto tem fila para descarregar e, quando esvazia por 3 s (gap-out) "
+    "ou atinge o verde máximo de 60 s, serve-se a fase de maior pressão. "
     "Prioridade BRT: ETA < 20 s ⇒ extensão (até +10 s) ou verde antecipado, no máximo 1 por ônibus "
     "por ciclo e inibida com fila transversal > 80 m. Modais ativos: pedestrian recall nas faixas "
-    "da XV e verde próprio de ciclistas (mínimo 10 s). No mock, o To-Be é representado por plano "
-    "otimizado por janela de 15 min (split proporcional a y e ciclo de Webster) + efeito BRT."
+    "da XV e verde próprio de ciclistas (mínimo 10 s). Nos KPIs do mock, o To-Be é representado por plano "
+    "otimizado por janela de 15 min (split proporcional a y e ciclo de Webster) + efeito BRT; o max-pressure "
+    "roda segundo a segundo, por nó, na comparação de controladores (seção 02 do painel)."
 )
 
 TOPICOS_MQTT = (

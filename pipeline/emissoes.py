@@ -39,8 +39,39 @@ FROTA = (
 PESADOS = ("van_diesel", "caminhao_diesel", "onibus_diesel", "onibus_eletrico")
 P_PESADOS_PCT = 100 * sum(c["participacao"] for c in FROTA if c["classe"] in PESADOS)
 
-if abs(sum(c["participacao"] for c in FROTA) - 1.0) > 1e-9:
-    raise ValueError("participação da frota não soma 100 %")
+# Cenário extra "To-Be + ônibus elétricos": mesmo tráfego do To-Be, com toda a frota de ônibus a diesel
+# substituída por ônibus elétricos a bateria (a participação de ônibus na frota não muda).
+CENARIO_ELETRICO = "to_be_eletrico"
+CENARIO_ELETRICO_BASE = "to_be"
+CENARIO_ELETRICO_NOME = "To-Be + ônibus elétricos"
+CENARIO_ELETRICO_DESCRICAO = (
+    "Mesmo tráfego e mesma sinalização do To-Be, com 100 % dos ônibus a diesel substituídos por "
+    "ônibus elétricos a bateria. Os elétricos não emitem no escapamento; a energia consumida é "
+    "convertida em CO₂ indireto pelo fator médio da matriz elétrica brasileira.")
+# Fator de emissão médio do Sistema Interligado Nacional, ordem de grandeza dos fatores publicados pelo
+# MCTI (matriz majoritariamente renovável). Valor ilustrativo, usado só para o CO₂ indireto.
+FATOR_CO2_REDE_KG_KWH = 0.04
+
+
+def _eletrificar(frota_):
+    diesel = next(c for c in frota_ if c["classe"] == "onibus_diesel")["participacao"]
+    saida = []
+    for c in frota_:
+        c = dict(c)
+        if c["classe"] == "onibus_diesel":
+            c["participacao"] = 0.0
+        elif c["classe"] == "onibus_eletrico":
+            c["participacao"] += diesel
+        saida.append(c)
+    return tuple(saida)
+
+
+FROTA_ELETRIFICADA = _eletrificar(FROTA)
+ONIBUS_CONVERTIDOS_PCT = 100 * next(c for c in FROTA if c["classe"] == "onibus_diesel")["participacao"]
+
+for _frota in (FROTA, FROTA_ELETRIFICADA):
+    if abs(sum(c["participacao"] for c in _frota) - 1.0) > 1e-9:
+        raise ValueError("participação da frota não soma 100 %")
 
 
 def fator_velocidade(v_kmh):
@@ -67,11 +98,11 @@ def somar(destino, origem):
             destino["por_classe"][classe][chave] += valor
 
 
-def emite_aproximacao(aprox, horas):
+def emite_aproximacao(aprox, horas, frota_=FROTA):
     """Emissões de uma aproximação durante `horas` (E × veículos que passaram), por classe, em kg e kWh."""
     fator = fator_velocidade(aprox["velocidade_kmh"])
     total = agregado_vazio()
-    for classe in FROTA:
+    for classe in frota_:
         veiculos = aprox["vazao_vph"] * horas * classe["participacao"]
         atraso = aprox["atraso_onibus_s"] if classe["classe"].startswith("onibus") else aprox["atraso_s"]
         gramas = [g * fator * L_KM for g in classe["g_km_30"]]
@@ -123,7 +154,31 @@ def calcular(serie_):
                 if registro["t_min"] in cenario.janelas_do_pico(pico_id):
                     somar(pico, registro[cenario_id])
             cenarios[cenario_id][pico_id] = pico
+    cenarios[CENARIO_ELETRICO] = _cenario_frota(serie_, CENARIO_ELETRICO_BASE, FROTA_ELETRIFICADA)
+    for agregado in cenarios.values():
+        for janela in agregado.values():
+            janela["co2_indireto_kg"] = janela["energia_kwh"] * FATOR_CO2_REDE_KG_KWH
     return por_janela, cenarios
+
+
+def _cenario_frota(serie_, cenario_base, frota_):
+    """Dia e picos de um cenário que reaproveita o tráfego de `cenario_base` com outra composição de frota."""
+    por_janela = []
+    for linha in serie_:
+        total = agregado_vazio()
+        for no in linha["cenarios"][cenario_base].values():
+            for aprox in no.get("aproximacoes", ()):
+                somar(total, emite_aproximacao(aprox, cenario.JANELA_MIN / 60, frota_))
+        por_janela.append((linha["t_min"], total))
+    saida = {"dia": agregado_vazio()}
+    for _, total in por_janela:
+        somar(saida["dia"], total)
+    for pico_id in cenario.PICOS:
+        saida[pico_id] = agregado_vazio()
+        for t_min, total in por_janela:
+            if t_min in cenario.janelas_do_pico(pico_id):
+                somar(saida[pico_id], total)
+    return saida
 
 
 def frota():

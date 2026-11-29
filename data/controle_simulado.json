@@ -1,0 +1,855 @@
+{
+ "modelo": "Simulação segundo a segundo dos controladores semafóricos — algoritmo da seção 7 da arquitetura.",
+ "controladores": [
+  {
+   "id": "tempo_fixo",
+   "nome": "Tempo fixo (As-Is)"
+  },
+  {
+   "id": "webster",
+   "nome": "Webster por janela (To-Be do mock)"
+  },
+  {
+   "id": "max_pressure",
+   "nome": "Max-pressure com gap-out + prioridade BRT"
+  },
+  {
+   "id": "max_pressure_puro",
+   "nome": "Max-pressure puro (sem gap-out nem BRT)"
+  }
+ ],
+ "parametros": {
+  "verde_min_s": 15,
+  "verde_max_s": 60,
+  "gap_out_s": 3,
+  "peso_onibus": 3,
+  "eta_prioridade_s": 20,
+  "extensao_brt_s": 10,
+  "entreverdes_s": 6,
+  "gap_out_veic": 2,
+  "fila_transversal_max_m": 80.0,
+  "aquecimento_s": 300
+ },
+ "picos": {
+  "pico_manha": {
+   "rede": {
+    "tempo_fixo": {
+     "veiculos": 74575,
+     "atraso_medio_s": 31.06,
+     "atraso_onibus_s": 16.75,
+     "fila_max_m": 167.81,
+     "fila_residual_veic": 60
+    },
+    "webster": {
+     "veiculos": 74575,
+     "atraso_medio_s": 17.49,
+     "atraso_onibus_s": 18.18,
+     "fila_max_m": 91.875,
+     "fila_residual_veic": 111
+    },
+    "max_pressure": {
+     "veiculos": 74575,
+     "atraso_medio_s": 17.25,
+     "atraso_onibus_s": 13.62,
+     "fila_max_m": 95.625,
+     "fila_residual_veic": 59
+    },
+    "max_pressure_puro": {
+     "veiculos": 74575,
+     "atraso_medio_s": 35.09,
+     "atraso_onibus_s": 47.31,
+     "fila_max_m": 147.19,
+     "fila_residual_veic": 67
+    }
+   },
+   "nos": {
+    "floriano_mariano": {
+     "tempo_fixo": {
+      "veiculos": 10129,
+      "atraso_medio_s": 22.07,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 116.25,
+      "fila_residual_veic": 8,
+      "ciclos": 100.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 43.33
+     },
+     "webster": {
+      "veiculos": 10129,
+      "atraso_medio_s": 16.12,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 78.75,
+      "fila_residual_veic": 9,
+      "ciclos": 149.5,
+      "verde_a_pct": 46.83,
+      "verde_b_pct": 33.28
+     },
+     "max_pressure": {
+      "veiculos": 10129,
+      "atraso_medio_s": 14.45,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 78.75,
+      "fila_residual_veic": 19,
+      "ciclos": 179.5,
+      "verde_a_pct": 40.43,
+      "verde_b_pct": 35.66,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 10129,
+      "atraso_medio_s": 16.63,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 101.25,
+      "fila_residual_veic": 7,
+      "ciclos": 192.0,
+      "verde_a_pct": 38.11,
+      "verde_b_pct": 36.29
+     }
+    },
+    "xv_floriano": {
+     "tempo_fixo": {
+      "veiculos": 6796,
+      "atraso_medio_s": 22.95,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 112.5,
+      "fila_residual_veic": 1,
+      "ciclos": 100.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 43.33
+     },
+     "webster": {
+      "veiculos": 6796,
+      "atraso_medio_s": 11.38,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 8,
+      "ciclos": 150.0,
+      "verde_a_pct": 55.0,
+      "verde_b_pct": 25.0
+     },
+     "max_pressure": {
+      "veiculos": 6796,
+      "atraso_medio_s": 12.86,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 71.25,
+      "fila_residual_veic": 1,
+      "ciclos": 175.0,
+      "verde_a_pct": 43.57,
+      "verde_b_pct": 33.1,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 6796,
+      "atraso_medio_s": 13.07,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 1,
+      "ciclos": 176.0,
+      "verde_a_pct": 43.29,
+      "verde_b_pct": 33.24
+     }
+    },
+    "floriano_kennedy": {
+     "tempo_fixo": {
+      "veiculos": 13042,
+      "atraso_medio_s": 77.93,
+      "atraso_onibus_s": 15.34,
+      "onibus": 213,
+      "fila_max_m": 543.75,
+      "fila_residual_veic": 13,
+      "ciclos": 100.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 13042,
+      "atraso_medio_s": 26.19,
+      "atraso_onibus_s": 25.18,
+      "onibus": 213,
+      "fila_max_m": 146.25,
+      "fila_residual_veic": 12,
+      "ciclos": 106.5,
+      "verde_a_pct": 47.78,
+      "verde_b_pct": 38.08
+     },
+     "max_pressure": {
+      "veiculos": 13042,
+      "atraso_medio_s": 27.77,
+      "atraso_onibus_s": 15.27,
+      "onibus": 213,
+      "fila_max_m": 172.5,
+      "fila_residual_veic": 6,
+      "ciclos": 135.0,
+      "verde_a_pct": 46.64,
+      "verde_b_pct": 35.36,
+      "priorizacoes_brt": 143
+     },
+     "max_pressure_puro": {
+      "veiculos": 13042,
+      "atraso_medio_s": 115.91,
+      "atraso_onibus_s": 97.52,
+      "onibus": 213,
+      "fila_max_m": 506.25,
+      "fila_residual_veic": 10,
+      "ciclos": 181.5,
+      "verde_a_pct": 41.5,
+      "verde_b_pct": 34.3
+     }
+    },
+    "kennedy_xv": {
+     "tempo_fixo": {
+      "veiculos": 8182,
+      "atraso_medio_s": 18.59,
+      "atraso_onibus_s": 17.85,
+      "onibus": 220,
+      "fila_max_m": 116.25,
+      "fila_residual_veic": 3,
+      "ciclos": 100.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 8182,
+      "atraso_medio_s": 12.97,
+      "atraso_onibus_s": 11.93,
+      "onibus": 220,
+      "fila_max_m": 93.75,
+      "fila_residual_veic": 23,
+      "ciclos": 150.0,
+      "verde_a_pct": 55.0,
+      "verde_b_pct": 25.0
+     },
+     "max_pressure": {
+      "veiculos": 8182,
+      "atraso_medio_s": 13.21,
+      "atraso_onibus_s": 12.98,
+      "onibus": 220,
+      "fila_max_m": 90.0,
+      "fila_residual_veic": 3,
+      "ciclos": 155.0,
+      "verde_a_pct": 51.2,
+      "verde_b_pct": 28.16,
+      "priorizacoes_brt": 145
+     },
+     "max_pressure_puro": {
+      "veiculos": 8182,
+      "atraso_medio_s": 13.9,
+      "atraso_onibus_s": 13.1,
+      "onibus": 220,
+      "fila_max_m": 78.75,
+      "fila_residual_veic": 4,
+      "ciclos": 158.0,
+      "verde_a_pct": 49.11,
+      "verde_b_pct": 29.84
+     }
+    },
+    "kennedy_muricy": {
+     "tempo_fixo": {
+      "veiculos": 12353,
+      "atraso_medio_s": 23.67,
+      "atraso_onibus_s": 17.01,
+      "onibus": 225,
+      "fila_max_m": 131.25,
+      "fila_residual_veic": 14,
+      "ciclos": 100.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 12353,
+      "atraso_medio_s": 21.73,
+      "atraso_onibus_s": 17.65,
+      "onibus": 225,
+      "fila_max_m": 120.0,
+      "fila_residual_veic": 17,
+      "ciclos": 123.0,
+      "verde_a_pct": 50.06,
+      "verde_b_pct": 33.61
+     },
+     "max_pressure": {
+      "veiculos": 12353,
+      "atraso_medio_s": 21.83,
+      "atraso_onibus_s": 12.68,
+      "onibus": 225,
+      "fila_max_m": 161.25,
+      "fila_residual_veic": 7,
+      "ciclos": 151.0,
+      "verde_a_pct": 47.64,
+      "verde_b_pct": 32.22,
+      "priorizacoes_brt": 168
+     },
+     "max_pressure_puro": {
+      "veiculos": 12353,
+      "atraso_medio_s": 33.26,
+      "atraso_onibus_s": 33.24,
+      "onibus": 225,
+      "fila_max_m": 210.0,
+      "fila_residual_veic": 14,
+      "ciclos": 177.5,
+      "verde_a_pct": 42.92,
+      "verde_b_pct": 33.46
+     }
+    },
+    "muricy_perneta": {
+     "tempo_fixo": {
+      "veiculos": 6336,
+      "atraso_medio_s": 17.49,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 105.0,
+      "fila_residual_veic": 5,
+      "ciclos": 100.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 6336,
+      "atraso_medio_s": 12.59,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 71.25,
+      "fila_residual_veic": 14,
+      "ciclos": 150.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 26.67
+     },
+     "max_pressure": {
+      "veiculos": 6336,
+      "atraso_medio_s": 13.1,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 63.75,
+      "fila_residual_veic": 10,
+      "ciclos": 189.5,
+      "verde_a_pct": 38.84,
+      "verde_b_pct": 35.89,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 6336,
+      "atraso_medio_s": 13.28,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 71.25,
+      "fila_residual_veic": 14,
+      "ciclos": 189.5,
+      "verde_a_pct": 38.78,
+      "verde_b_pct": 35.89
+     }
+    },
+    "muricy_tourinho": {
+     "tempo_fixo": {
+      "veiculos": 9299,
+      "atraso_medio_s": 20.59,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 97.5,
+      "fila_residual_veic": 6,
+      "ciclos": 100.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 43.33
+     },
+     "webster": {
+      "veiculos": 9299,
+      "atraso_medio_s": 15.43,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 82.5,
+      "fila_residual_veic": 13,
+      "ciclos": 150.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 36.67
+     },
+     "max_pressure": {
+      "veiculos": 9299,
+      "atraso_medio_s": 13.24,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 5,
+      "ciclos": 190.0,
+      "verde_a_pct": 37.9,
+      "verde_b_pct": 36.77,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 9299,
+      "atraso_medio_s": 13.77,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 71.25,
+      "fila_residual_veic": 8,
+      "ciclos": 195.0,
+      "verde_a_pct": 36.99,
+      "verde_b_pct": 37.01
+     }
+    },
+    "tourinho_mariano": {
+     "tempo_fixo": {
+      "veiculos": 8438,
+      "atraso_medio_s": 20.54,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 120.0,
+      "fila_residual_veic": 10,
+      "ciclos": 100.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 8438,
+      "atraso_medio_s": 14.77,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 75.0,
+      "fila_residual_veic": 15,
+      "ciclos": 150.0,
+      "verde_a_pct": 40.0,
+      "verde_b_pct": 40.0
+     },
+     "max_pressure": {
+      "veiculos": 8438,
+      "atraso_medio_s": 12.61,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 60.0,
+      "fila_residual_veic": 8,
+      "ciclos": 192.0,
+      "verde_a_pct": 37.0,
+      "verde_b_pct": 37.4,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 8438,
+      "atraso_medio_s": 13.19,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 71.25,
+      "fila_residual_veic": 9,
+      "ciclos": 195.5,
+      "verde_a_pct": 36.92,
+      "verde_b_pct": 37.01
+     }
+    }
+   }
+  },
+  "pico_tarde": {
+   "rede": {
+    "tempo_fixo": {
+     "veiculos": 56831,
+     "atraso_medio_s": 21.84,
+     "atraso_onibus_s": 17.29,
+     "fila_max_m": 115.31,
+     "fila_residual_veic": 65
+    },
+    "webster": {
+     "veiculos": 56831,
+     "atraso_medio_s": 15.84,
+     "atraso_onibus_s": 16.17,
+     "fila_max_m": 84.84,
+     "fila_residual_veic": 110
+    },
+    "max_pressure": {
+     "veiculos": 56831,
+     "atraso_medio_s": 14.83,
+     "atraso_onibus_s": 12.08,
+     "fila_max_m": 80.16,
+     "fila_residual_veic": 65
+    },
+    "max_pressure_puro": {
+     "veiculos": 56831,
+     "atraso_medio_s": 17.24,
+     "atraso_onibus_s": 21.16,
+     "fila_max_m": 90.0,
+     "fila_residual_veic": 68
+    }
+   },
+   "nos": {
+    "floriano_mariano": {
+     "tempo_fixo": {
+      "veiculos": 7697,
+      "atraso_medio_s": 20.88,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 105.0,
+      "fila_residual_veic": 13,
+      "ciclos": 80.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 43.33
+     },
+     "webster": {
+      "veiculos": 7697,
+      "atraso_medio_s": 15.24,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 82.5,
+      "fila_residual_veic": 13,
+      "ciclos": 120.0,
+      "verde_a_pct": 46.67,
+      "verde_b_pct": 33.33
+     },
+     "max_pressure": {
+      "veiculos": 7697,
+      "atraso_medio_s": 13.6,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 71.25,
+      "fila_residual_veic": 13,
+      "ciclos": 149.5,
+      "verde_a_pct": 38.94,
+      "verde_b_pct": 36.06,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 7697,
+      "atraso_medio_s": 14.81,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 78.75,
+      "fila_residual_veic": 5,
+      "ciclos": 155.5,
+      "verde_a_pct": 37.26,
+      "verde_b_pct": 36.82
+     }
+    },
+    "xv_floriano": {
+     "tempo_fixo": {
+      "veiculos": 5124,
+      "atraso_medio_s": 21.7,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 135.0,
+      "fila_residual_veic": 3,
+      "ciclos": 80.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 43.33
+     },
+     "webster": {
+      "veiculos": 5124,
+      "atraso_medio_s": 11.11,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 78.75,
+      "fila_residual_veic": 11,
+      "ciclos": 120.0,
+      "verde_a_pct": 55.0,
+      "verde_b_pct": 25.0
+     },
+     "max_pressure": {
+      "veiculos": 5124,
+      "atraso_medio_s": 12.14,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 75.0,
+      "fila_residual_veic": 4,
+      "ciclos": 138.0,
+      "verde_a_pct": 44.5,
+      "verde_b_pct": 32.5,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 5124,
+      "atraso_medio_s": 12.19,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 82.5,
+      "fila_residual_veic": 4,
+      "ciclos": 138.0,
+      "verde_a_pct": 44.5,
+      "verde_b_pct": 32.5
+     }
+    },
+    "floriano_kennedy": {
+     "tempo_fixo": {
+      "veiculos": 9964,
+      "atraso_medio_s": 30.07,
+      "atraso_onibus_s": 16.4,
+      "onibus": 149,
+      "fila_max_m": 176.25,
+      "fila_residual_veic": 13,
+      "ciclos": 80.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 9964,
+      "atraso_medio_s": 21.41,
+      "atraso_onibus_s": 20.55,
+      "onibus": 149,
+      "fila_max_m": 116.25,
+      "fila_residual_veic": 9,
+      "ciclos": 94.0,
+      "verde_a_pct": 46.85,
+      "verde_b_pct": 37.49
+     },
+     "max_pressure": {
+      "veiculos": 9964,
+      "atraso_medio_s": 20.43,
+      "atraso_onibus_s": 13.95,
+      "onibus": 149,
+      "fila_max_m": 123.75,
+      "fila_residual_veic": 11,
+      "ciclos": 123.0,
+      "verde_a_pct": 44.89,
+      "verde_b_pct": 34.61,
+      "priorizacoes_brt": 119
+     },
+     "max_pressure_puro": {
+      "veiculos": 9964,
+      "atraso_medio_s": 28.37,
+      "atraso_onibus_s": 30.21,
+      "onibus": 149,
+      "fila_max_m": 172.5,
+      "fila_residual_veic": 14,
+      "ciclos": 148.0,
+      "verde_a_pct": 40.26,
+      "verde_b_pct": 35.07
+     }
+    },
+    "kennedy_xv": {
+     "tempo_fixo": {
+      "veiculos": 6322,
+      "atraso_medio_s": 17.71,
+      "atraso_onibus_s": 17.1,
+      "onibus": 175,
+      "fila_max_m": 112.5,
+      "fila_residual_veic": 3,
+      "ciclos": 80.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 6322,
+      "atraso_medio_s": 12.22,
+      "atraso_onibus_s": 12.45,
+      "onibus": 175,
+      "fila_max_m": 93.75,
+      "fila_residual_veic": 15,
+      "ciclos": 120.0,
+      "verde_a_pct": 55.0,
+      "verde_b_pct": 25.0
+     },
+     "max_pressure": {
+      "veiculos": 6322,
+      "atraso_medio_s": 12.87,
+      "atraso_onibus_s": 11.33,
+      "onibus": 175,
+      "fila_max_m": 75.0,
+      "fila_residual_veic": 3,
+      "ciclos": 126.0,
+      "verde_a_pct": 50.65,
+      "verde_b_pct": 28.42,
+      "priorizacoes_brt": 128
+     },
+     "max_pressure_puro": {
+      "veiculos": 6322,
+      "atraso_medio_s": 13.88,
+      "atraso_onibus_s": 11.62,
+      "onibus": 175,
+      "fila_max_m": 78.75,
+      "fila_residual_veic": 3,
+      "ciclos": 128.0,
+      "verde_a_pct": 48.51,
+      "verde_b_pct": 30.22
+     }
+    },
+    "kennedy_muricy": {
+     "tempo_fixo": {
+      "veiculos": 9253,
+      "atraso_medio_s": 22.21,
+      "atraso_onibus_s": 18.28,
+      "onibus": 166,
+      "fila_max_m": 112.5,
+      "fila_residual_veic": 10,
+      "ciclos": 80.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 9253,
+      "atraso_medio_s": 18.71,
+      "atraso_onibus_s": 16.16,
+      "onibus": 166,
+      "fila_max_m": 108.75,
+      "fila_residual_veic": 14,
+      "ciclos": 107.0,
+      "verde_a_pct": 48.81,
+      "verde_b_pct": 33.36
+     },
+     "max_pressure": {
+      "veiculos": 9253,
+      "atraso_medio_s": 17.23,
+      "atraso_onibus_s": 11.2,
+      "onibus": 166,
+      "fila_max_m": 101.25,
+      "fila_residual_veic": 8,
+      "ciclos": 131.5,
+      "verde_a_pct": 45.92,
+      "verde_b_pct": 32.14,
+      "priorizacoes_brt": 135
+     },
+     "max_pressure_puro": {
+      "veiculos": 9253,
+      "atraso_medio_s": 20.76,
+      "atraso_onibus_s": 23.08,
+      "onibus": 166,
+      "fila_max_m": 112.5,
+      "fila_residual_veic": 10,
+      "ciclos": 147.0,
+      "verde_a_pct": 40.72,
+      "verde_b_pct": 34.71
+     }
+    },
+    "muricy_perneta": {
+     "tempo_fixo": {
+      "veiculos": 4754,
+      "atraso_medio_s": 16.39,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 82.5,
+      "fila_residual_veic": 1,
+      "ciclos": 80.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 4754,
+      "atraso_medio_s": 12.48,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 12,
+      "ciclos": 120.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 26.67
+     },
+     "max_pressure": {
+      "veiculos": 4754,
+      "atraso_medio_s": 12.69,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 63.75,
+      "fila_residual_veic": 1,
+      "ciclos": 151.5,
+      "verde_a_pct": 38.76,
+      "verde_b_pct": 35.96,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 4754,
+      "atraso_medio_s": 12.73,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 1,
+      "ciclos": 152.5,
+      "verde_a_pct": 38.44,
+      "verde_b_pct": 36.11
+     }
+    },
+    "muricy_tourinho": {
+     "tempo_fixo": {
+      "veiculos": 7169,
+      "atraso_medio_s": 20.16,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 97.5,
+      "fila_residual_veic": 8,
+      "ciclos": 80.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 43.33
+     },
+     "webster": {
+      "veiculos": 7169,
+      "atraso_medio_s": 14.95,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 19,
+      "ciclos": 120.0,
+      "verde_a_pct": 43.33,
+      "verde_b_pct": 36.67
+     },
+     "max_pressure": {
+      "veiculos": 7169,
+      "atraso_medio_s": 12.75,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 63.75,
+      "fila_residual_veic": 12,
+      "ciclos": 153.5,
+      "verde_a_pct": 37.46,
+      "verde_b_pct": 36.96,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 7169,
+      "atraso_medio_s": 13.17,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 60.0,
+      "fila_residual_veic": 16,
+      "ciclos": 156.5,
+      "verde_a_pct": 36.86,
+      "verde_b_pct": 37.06
+     }
+    },
+    "tourinho_mariano": {
+     "tempo_fixo": {
+      "veiculos": 6548,
+      "atraso_medio_s": 19.78,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 101.25,
+      "fila_residual_veic": 14,
+      "ciclos": 80.0,
+      "verde_a_pct": 53.33,
+      "verde_b_pct": 33.33
+     },
+     "webster": {
+      "veiculos": 6548,
+      "atraso_medio_s": 14.63,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 63.75,
+      "fila_residual_veic": 17,
+      "ciclos": 120.0,
+      "verde_a_pct": 40.42,
+      "verde_b_pct": 39.58
+     },
+     "max_pressure": {
+      "veiculos": 6548,
+      "atraso_medio_s": 12.18,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 13,
+      "ciclos": 154.5,
+      "verde_a_pct": 37.08,
+      "verde_b_pct": 37.17,
+      "priorizacoes_brt": 0
+     },
+     "max_pressure_puro": {
+      "veiculos": 6548,
+      "atraso_medio_s": 13.1,
+      "atraso_onibus_s": null,
+      "onibus": 0,
+      "fila_max_m": 67.5,
+      "fila_residual_veic": 15,
+      "ciclos": 156.5,
+      "verde_a_pct": 36.875,
+      "verde_b_pct": 37.07
+     }
+    }
+   }
+  }
+ }
+}

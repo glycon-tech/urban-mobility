@@ -23,8 +23,10 @@ comparação.
 
 | Item | Conteúdo |
 |------|----------|
-| Pipeline (`pipeline/`) | 9 módulos em Python puro: cenário, tráfego, controle, calibração GEH, emissões, ruído, sensores, publicação e CLI |
-| Dados (`data/`) | 11 arquivos gerados: KPIs por janela e por pico, série do corredor BRT, memorial de emissões, ruído, calibração, contrato de controle e marcos |
+| Pipeline (`pipeline/`) | 10 módulos em Python puro: cenário, tráfego, controle, simulação segundo a segundo dos controladores, calibração GEH, emissões, ruído, sensores, publicação e CLI |
+| Dados (`data/`) | 12 arquivos gerados: KPIs por janela e por pico, série do corredor BRT, memorial de emissões (com o cenário de ônibus elétricos), ruído, calibração, contrato de controle, comparação de controladores e marcos |
+| Controladores | `controle_simulado.json`: tempo fixo, Webster por janela, max-pressure com prioridade BRT e max-pressure puro rodando segundo a segundo, nos dois picos, com as mesmas chegadas ([Arquitetura, seção 7.6](docs/arquitetura.md)) |
+| Cenário extra | To-Be + ônibus elétricos: mesmo tráfego do To-Be com a frota de ônibus eletrificada; emissões, energia e ruído ([M4, seção 6.4](docs/m4-operacao.md)) |
 | Contagens | `contagens_vpd.csv`, com 16 trechos monitorados, e `malha_viaria.geojson` com a rede esquemática |
 | Sensores | `sensores.jsonl`, com 300 payloads de sensores de 5 interseções (1 por minuto, das 17:30 h às 18:30 h), no contrato do manual do projeto |
 | Telemetria | `telemetria_onibus.csv`, com 480 linhas de telemetria GPS dos ônibus no estilo da URBS (pico da tarde, observada no As-Is) |
@@ -47,6 +49,7 @@ mobilidade-curitiba/
     cenario.py         — rede, vias, perfil horário, geração da telemetria dos ônibus
     trafego.py         — modelo de tráfego por aproximação e janela (As-Is e To-Be)
     controle.py        — planos semafóricos: tempo fixo, ciclo de Webster, calçadão, regras de prioridade BRT
+    max_pressure.py    — simulação segundo a segundo: tempo fixo × Webster × max-pressure (+ prioridade BRT)
     calibracao.py      — estatística GEH
     emissoes.py        — modelo cinemático de emissões por classe de veículo
     acustica.py        — modelo de ruído por nó
@@ -76,7 +79,8 @@ O comando roda os dois cenários, calcula calibração, emissões, ruído e sens
 python3 pipeline/executar.py --seed 42 --saida dashboard/dados.js
 ```
 
-Com a mesma semente, duas execuções produzem arquivos idênticos.
+Com a mesma semente, duas execuções produzem os mesmos números; só o campo `gerado_em` muda. Para arquivos
+idênticos byte a byte, fixe o instante: `SOURCE_DATE_EPOCH=0 python3 pipeline/executar.py`.
 
 ## Como abrir o painel
 
@@ -88,7 +92,7 @@ lê `dashboard/dados.js` por `file://`, sem servidor nem etapa de build.
 | # | Requisito do manual | Onde está |
 |---|---------------------|-----------|
 | R1 | Simulação microscópica da rede com dados geográficos e de fluxo | `data/malha_viaria.geojson`, `data/contagens_vpd.csv`, `data/kpis.json`; premissas em [M2](docs/m2-cenario-base.md) (no mock, o SUMO é substituído por modelo de filas) |
-| R2 | Controle algorítmico de semáforos em Python | [`pipeline/controle.py`](pipeline/controle.py) e [`pipeline/trafego.py`](pipeline/trafego.py); algoritmo em [M3](docs/m3-controle-e-sensoriamento.md) |
+| R2 | Controle algorítmico de semáforos em Python | [`pipeline/controle.py`](pipeline/controle.py) e [`pipeline/trafego.py`](pipeline/trafego.py); max-pressure executado segundo a segundo em [`pipeline/max_pressure.py`](pipeline/max_pressure.py) (sem TraCI no mock); algoritmo em [M3](docs/m3-controle-e-sensoriamento.md) |
 | R2a | Priorização semafórica dos ônibus do BRT | regra em `controle.py`; resultados em `data/brt.json` e [M4, seção 5](docs/m4-operacao.md) |
 | R3 | Pipeline de dados com dados abertos da URBS | `data/telemetria_onibus.csv`, [`pipeline/executar.py`](pipeline/executar.py) (no mock, a telemetria é gerada) |
 | R3a | Painel interativo com os KPIs do tráfego | [`dashboard/index.html`](dashboard/index.html) |

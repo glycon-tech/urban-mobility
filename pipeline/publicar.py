@@ -6,7 +6,8 @@ Os JSON/CSV de `data/` são a fonte da verdade; `dados.js` reúne as mesmas chav
 
 import csv
 import json
-from datetime import datetime
+import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import acustica
@@ -106,11 +107,18 @@ def escrever_csv(caminho, linhas):
 
 # ---------------------------------------------------------------- blocos do contrato
 
+def _gerado_em():
+    """Instante da geração; com SOURCE_DATE_EPOCH definido, usa esse instante e a saída fica reprodutível."""
+    epoca = os.environ.get("SOURCE_DATE_EPOCH")
+    instante = datetime.fromtimestamp(int(epoca), tz=timezone.utc) if epoca else datetime.now()
+    return instante.astimezone().isoformat(timespec="seconds")
+
+
 def meta(seed):
     return {
         "projeto": "Fluxo Central — CPS de mobilidade urbana para o Quadrilátero Central de Curitiba",
         "universidade": "UTFPR", "disciplina": "Ciências do Ambiente 2026/1",
-        "gerado_em": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "gerado_em": _gerado_em(),
         "seed": seed, "aviso": AVISO,
         "cenarios": [{"id": cid, "nome": nome} for cid, nome in cenario.CENARIOS.items()],
         "janelas_pico": [{"id": pid, "nome": p["nome"], "inicio": p["inicio"], "fim": p["fim"]}
@@ -205,15 +213,31 @@ def controle_dados(serie_):
     return {"algoritmo": controle.ALGORITMO, "topicos_mqtt": [dict(t) for t in controle.TOPICOS_MQTT], "nos": nos}
 
 
+def eletrificacao():
+    """Descrição do cenário extra; os números ficam em emissoes.cenarios e ruido.nos[].leq_dba."""
+    return {"id": emissoes.CENARIO_ELETRICO, "base": emissoes.CENARIO_ELETRICO_BASE,
+            "nome": emissoes.CENARIO_ELETRICO_NOME, "descricao": emissoes.CENARIO_ELETRICO_DESCRICAO,
+            "onibus_convertidos_pct_frota": emissoes.ONIBUS_CONVERTIDOS_PCT,
+            "fator_co2_rede_kg_kwh": emissoes.FATOR_CO2_REDE_KG_KWH,
+            "p_pesados_ruido_pct": {"base": emissoes.P_PESADOS_PCT, "eletrico": acustica.P_PESADOS_ELETRICO_PCT},
+            "hipoteses": [
+                "O tráfego, os planos semafóricos e a prioridade BRT são os do To-Be.",
+                "Todos os ônibus a diesel viram ônibus elétricos a bateria; a participação de ônibus na frota não muda.",
+                "Ônibus elétricos não emitem no escapamento; a energia vira CO₂ indireto pelo fator médio da rede.",
+                "No modelo de ruído, os ônibus convertidos deixam de contar como veículos pesados.",
+                "Não inclui emissões de fabricação das baterias nem o custo da frota e da recarga."]}
+
+
 def ruido_dados(leq_por_pico):
     return {"modelo": acustica.MODELO, "d_m": acustica.D_M, "l_residual_dba": acustica.L_RESIDUAL_DBA,
             "limite_nbr10151_dba": acustica.LIMITE_NBR10151_DBA,
             "nos": [{"id": no["id"], "nome": no["nome"],
-                     "leq_dba": {c: {p: leq_por_pico[p][c][no["id"]] for p in cenario.PICOS} for c in cenario.CENARIOS}}
+                     "leq_dba": {c: {p: leq_por_pico[p][c][no["id"]] for p in cenario.PICOS}
+                                 for c in (*cenario.CENARIOS, emissoes.CENARIO_ELETRICO)}}
                     for no in cenario.nos_veiculares()]}
 
 
-def marcos(kpis_pico, calibracao, emissoes_cenarios, ruido, controle_json, payloads, serie_):
+def marcos(kpis_pico, calibracao, emissoes_cenarios, ruido, controle_json, payloads, serie_, simulacao_controle):
     """Marcos M1–M4 (CDIO) com evidências calculadas pelo pipeline."""
     manha, tarde = kpis_pico["pico_manha"], kpis_pico["pico_tarde"]
 
@@ -270,6 +294,9 @@ def marcos(kpis_pico, calibracao, emissoes_cenarios, ruido, controle_json, paylo
              {"rotulo": "Payloads de sensores gerados (17:30–18:30)", "valor": len(payloads)},
              {"rotulo": "Laços indutivos por nó", "valor": 4},
              {"rotulo": "Ônibus priorizados no dia útil", "valor": round(sum(n["onibus_priorizados_dia"] for n in controle_json["nos"]))},
+             {"rotulo": "Atraso médio no pico da tarde, simulação segundo a segundo: tempo fixo → max-pressure (s/veíc)",
+              "valor": "{:.1f} → {:.1f}".format(*(simulacao_controle["picos"]["pico_tarde"]["rede"][c]["atraso_medio_s"]
+                                                 for c in ("tempo_fixo", "max_pressure")))},
              {"rotulo": "Espera média de pedestre no calçadão, As-Is → To-Be (s)",
               "valor": f"{espera_pedestre('as_is'):.1f} → {espera_pedestre('to_be'):.1f}"}]},
         {"id": "M4", "fase_cdio": "Operar", "titulo": "Operação do cenário To-Be e impacto ambiental",
@@ -286,18 +313,23 @@ def marcos(kpis_pico, calibracao, emissoes_cenarios, ruido, controle_json, paylo
              {"rotulo": "Velocidade média no pico da tarde, To-Be vs As-Is (%)", "valor": variacao(tarde, "velocidade_kmh")},
              {"rotulo": "CO₂ do dia útil, To-Be vs As-Is (%)",
               "valor": round((co2_dia("to_be") - co2_dia("as_is")) / co2_dia("as_is") * 100, 1)},
-             {"rotulo": "L_eq médio dos nós no pico da tarde, To-Be (dB(A))", "valor": leq_media("to_be")}]},
+             {"rotulo": "L_eq médio dos nós no pico da tarde, To-Be (dB(A))", "valor": leq_media("to_be")},
+             {"rotulo": "CO₂ do dia útil, To-Be + ônibus elétricos vs As-Is (%)",
+              "valor": round((co2_dia(emissoes.CENARIO_ELETRICO) - co2_dia("as_is")) / co2_dia("as_is") * 100, 1)},
+             {"rotulo": "L_eq médio dos nós no pico da tarde, To-Be + ônibus elétricos (dB(A))",
+              "valor": leq_media(emissoes.CENARIO_ELETRICO)}]},
     ]
 
 
 # ---------------------------------------------------------------- publicação
 
 def publicar(*, saida, seed, serie_, kpis_pico, calibracao, linhas_contagens, emissoes_por_janela,
-             emissoes_cenarios, leq_por_pico, payloads, telemetria, sanity):
+             emissoes_cenarios, leq_por_pico, payloads, telemetria, sanity, simulacao_controle):
     """Grava todos os artefatos em `data/` e o bundle `saida` (dashboard/dados.js)."""
     controle_json = controle_dados(serie_)
     ruido_json = ruido_dados(leq_por_pico)
-    marcos_json = marcos(kpis_pico, calibracao, emissoes_cenarios, ruido_json, controle_json, payloads, serie_)
+    marcos_json = marcos(kpis_pico, calibracao, emissoes_cenarios, ruido_json, controle_json, payloads, serie_,
+                         simulacao_controle)
     meta_json = meta(seed)
     PASTA_DADOS.mkdir(parents=True, exist_ok=True)
 
@@ -310,10 +342,12 @@ def publicar(*, saida, seed, serie_, kpis_pico, calibracao, linhas_contagens, em
     escrever_json(PASTA_DADOS / "brt.json", brt(serie_))
     escrever_jsonl(PASTA_DADOS / "sensores.jsonl", payloads)
     escrever_json(PASTA_DADOS / "emissoes.json",
-                  {"frota": emissoes.frota(), "por_janela": emissoes_por_janela, "cenarios": emissoes_cenarios})
+                  {"frota": emissoes.frota(), "por_janela": emissoes_por_janela, "cenarios": emissoes_cenarios,
+                   "eletrificacao": eletrificacao()})
     escrever_json(PASTA_DADOS / "ruido.json", ruido_json)
     escrever_json(PASTA_DADOS / "calibracao_geh.json", calibracao)
     escrever_json(PASTA_DADOS / "controle.json", controle_json)
+    escrever_json(PASTA_DADOS / "controle_simulado.json", simulacao_controle)
     escrever_json(PASTA_DADOS / "marcos.json", marcos_json)
     escrever_csv(PASTA_DADOS / "contagens_vpd.csv", linhas_contagens)
     escrever_csv(PASTA_DADOS / "telemetria_onibus.csv", telemetria)
@@ -323,7 +357,9 @@ def publicar(*, saida, seed, serie_, kpis_pico, calibracao, linhas_contagens, em
         "meta": meta_json, "rede": rede(), "serie": registros_serie(serie_), "brt": brt(serie_),
         "sensores": payloads,
         "emissoes": {"frota": emissoes.frota(), "cenarios": emissoes_cenarios},
+        "eletrificacao": eletrificacao(),
         "ruido": ruido_json, "calibracao_geh": calibracao, "controle": controle_json,
+        "simulacao_controle": simulacao_controle,
         "arquitetura": ARQUITETURA, "marcos": marcos_json,
     }
     saida.parent.mkdir(parents=True, exist_ok=True)
