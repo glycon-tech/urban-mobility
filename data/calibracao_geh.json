@@ -1,0 +1,137 @@
+{
+ "criterio": {
+  "geh_max": 5.0,
+  "aprovacao_minima": 0.85
+ },
+ "trechos": [
+  {
+   "id": "floriano_kennedy_A_1",
+   "nome": "Av. Pres. Kennedy — Praça Zacarias → Alameda Dr. Muricy (Av. Mal. Floriano Peixoto × Av. Pres. Kennedy (Praça Zacarias))",
+   "contagem_vph": 1600,
+   "simulado_vph": 1688,
+   "geh": 2.17,
+   "aprovado": true
+  },
+  {
+   "id": "floriano_kennedy_A_2",
+   "nome": "Av. Pres. Kennedy — Alameda Dr. Muricy → Praça Zacarias (Av. Mal. Floriano Peixoto × Av. Pres. Kennedy (Praça Zacarias))",
+   "contagem_vph": 1600,
+   "simulado_vph": 1435,
+   "geh": 4.24,
+   "aprovado": true
+  },
+  {
+   "id": "kennedy_xv_A_1",
+   "nome": "Av. Pres. Kennedy — Praça Zacarias → Alameda Dr. Muricy (Av. Pres. Kennedy × Rua XV de Novembro (Praça Rui Barbosa))",
+   "contagem_vph": 1600,
+   "simulado_vph": 1840,
+   "geh": 5.79,
+   "aprovado": false
+  },
+  {
+   "id": "kennedy_xv_A_2",
+   "nome": "Av. Pres. Kennedy — Alameda Dr. Muricy → Praça Zacarias (Av. Pres. Kennedy × Rua XV de Novembro (Praça Rui Barbosa))",
+   "contagem_vph": 1600,
+   "simulado_vph": 1614,
+   "geh": 0.35,
+   "aprovado": true
+  },
+  {
+   "id": "kennedy_muricy_A_1",
+   "nome": "Av. Pres. Kennedy — Praça Zacarias → Alameda Dr. Muricy (Av. Pres. Kennedy × Alameda Dr. Muricy)",
+   "contagem_vph": 1600,
+   "simulado_vph": 1549,
+   "geh": 1.29,
+   "aprovado": true
+  },
+  {
+   "id": "kennedy_muricy_A_2",
+   "nome": "Av. Pres. Kennedy — Alameda Dr. Muricy → Praça Zacarias (Av. Pres. Kennedy × Alameda Dr. Muricy)",
+   "contagem_vph": 1600,
+   "simulado_vph": 1758,
+   "geh": 3.86,
+   "aprovado": true
+  },
+  {
+   "id": "floriano_mariano_A_1",
+   "nome": "Av. Mal. Floriano Peixoto — Praça Tiradentes → Praça Zacarias (Av. Mal. Floriano Peixoto × Rua Mariano Torres (Praça Tiradentes))",
+   "contagem_vph": 1300,
+   "simulado_vph": 1279,
+   "geh": 0.58,
+   "aprovado": true
+  },
+  {
+   "id": "floriano_mariano_A_2",
+   "nome": "Av. Mal. Floriano Peixoto — Praça Zacarias → Praça Tiradentes (Av. Mal. Floriano Peixoto × Rua Mariano Torres (Praça Tiradentes))",
+   "contagem_vph": 1300,
+   "simulado_vph": 1084,
+   "geh": 6.26,
+   "aprovado": false
+  },
+  {
+   "id": "xv_floriano_A_1",
+   "nome": "Av. Mal. Floriano Peixoto — Praça Tiradentes → Praça Zacarias (Rua XV de Novembro (calçadão) × Av. Mal. Floriano Peixoto)",
+   "contagem_vph": 1300,
+   "simulado_vph": 1349,
+   "geh": 1.35,
+   "aprovado": true
+  },
+  {
+   "id": "xv_floriano_A_2",
+   "nome": "Av. Mal. Floriano Peixoto — Praça Zacarias → Praça Tiradentes (Rua XV de Novembro (calçadão) × Av. Mal. Floriano Peixoto)",
+   "contagem_vph": 1300,
+   "simulado_vph": 1277,
+   "geh": 0.64,
+   "aprovado": true
+  },
+  {
+   "id": "floriano_kennedy_B_1",
+   "nome": "Av. Mal. Floriano Peixoto — Praça Tiradentes → Praça Zacarias (Av. Mal. Floriano Peixoto × Av. Pres. Kennedy (Praça Zacarias))",
+   "contagem_vph": 1300,
+   "simulado_vph": 1278,
+   "geh": 0.61,
+   "aprovado": true
+  },
+  {
+   "id": "floriano_kennedy_B_2",
+   "nome": "Av. Mal. Floriano Peixoto — Praça Zacarias → Praça Tiradentes (Av. Mal. Floriano Peixoto × Av. Pres. Kennedy (Praça Zacarias))",
+   "contagem_vph": 1300,
+   "simulado_vph": 1331,
+   "geh": 0.85,
+   "aprovado": true
+  },
+  {
+   "id": "muricy_perneta_A_1",
+   "nome": "Alameda Dr. Muricy / Martim Afonso — Av. Pres. Kennedy → Av. Mário Tourinho (Alameda Dr. Muricy × Rua Emiliano Perneta)",
+   "contagem_vph": 1100,
+   "simulado_vph": 1056,
+   "geh": 1.34,
+   "aprovado": true
+  },
+  {
+   "id": "muricy_perneta_A_2",
+   "nome": "Alameda Dr. Muricy / Martim Afonso — Av. Mário Tourinho → Av. Pres. Kennedy (Alameda Dr. Muricy × Rua Emiliano Perneta)",
+   "contagem_vph": 1100,
+   "simulado_vph": 1019,
+   "geh": 2.49,
+   "aprovado": true
+  },
+  {
+   "id": "tourinho_mariano_B_1",
+   "nome": "Rua Mariano Torres — Praça Tiradentes → Av. Mário Tourinho (Av. Mário Tourinho × Rua Mariano Torres)",
+   "contagem_vph": 950,
+   "simulado_vph": 1002,
+   "geh": 1.66,
+   "aprovado": true
+  },
+  {
+   "id": "tourinho_mariano_B_2",
+   "nome": "Rua Mariano Torres — Av. Mário Tourinho → Praça Tiradentes (Av. Mário Tourinho × Rua Mariano Torres)",
+   "contagem_vph": 950,
+   "simulado_vph": 920,
+   "geh": 0.98,
+   "aprovado": true
+  }
+ ],
+ "aprovacao": 0.875
+}

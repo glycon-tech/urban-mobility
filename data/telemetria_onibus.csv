@@ -1,0 +1,481 @@
+horario,linha,veiculo,no_id,sentido,x,y,velocidade_kmh,atraso_s
+17:00,Ligeirinho Sta. Felicidade,OB0001,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.47,93.36,22.5,21.0
+17:00,Ligeirinho Sta. Felicidade,OB0002,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.03,93.17,22.0,22.0
+17:00,Ligeirinho Centenário,OB0003,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.68,91.31,26.3,14.1
+17:00,Ligeirinho Centenário,OB0004,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.51,93.28,26.3,14.0
+17:00,Expresso Circular Centro,OB0005,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.24,90.72,22.3,21.5
+17:00,Expresso Circular Centro,OB0006,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.22,91.08,20.9,24.7
+17:00,Ligeirinho Centenário,OB0007,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.06,91.43,23.4,19.2
+17:00,Ligeirinho Sta. Felicidade,OB0008,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.43,92.67,20.8,25.0
+17:00,Ligeirinho Sta. Felicidade,OB0009,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.7,92.08,22.8,20.4
+17:00,Ligeirinho Capão Raso,OB0010,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.02,91.76,21.9,22.4
+17:00,Ligeirinho Sta. Felicidade,OB0011,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.17,91.22,28.2,11.3
+17:00,Expresso Circular Centro,OB0012,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.16,92.72,24.2,17.7
+17:00,Ligeirinho Capão Raso,OB0013,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.23,92.21,22.6,20.9
+17:00,Ligeirinho Centenário,OB0014,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.75,92.92,20.5,25.8
+17:00,Ligeirinho Sta. Felicidade,OB0015,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.92,93.46,26.4,13.9
+17:00,Ligeirinho Centenário,OB0016,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.92,90.93,26.0,14.5
+17:00,Ligeirinho Capão Raso,OB0017,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.21,92.71,23.1,19.8
+17:00,Ligeirinho Sta. Felicidade,OB0018,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.02,90.54,26.3,14.0
+17:00,Ligeirinho Sta. Felicidade,OB0019,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.4,91.67,27.3,12.5
+17:00,Ligeirinho Capão Raso,OB0020,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.84,93.24,23.4,19.2
+17:00,Ligeirinho Sta. Felicidade,OB0021,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.41,75.97,22.3,21.4
+17:00,Ligeirinho Sta. Felicidade,OB0022,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.51,74.56,25.1,16.0
+17:00,Ligeirinho Sta. Felicidade,OB0023,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.35,77.31,25.4,15.6
+17:00,Ligeirinho Capão Raso,OB0024,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.31,77.01,20.5,25.8
+17:00,Ligeirinho Capão Raso,OB0025,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.63,74.76,26.5,13.7
+17:00,Expresso Circular Centro,OB0026,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.05,74.77,22.3,21.5
+17:00,Ligeirinho Sta. Felicidade,OB0027,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.64,77.16,24.2,17.6
+17:00,Ligeirinho Centenário,OB0028,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.98,75.67,25.3,15.7
+17:00,Ligeirinho Sta. Felicidade,OB0029,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.14,75.17,23.7,18.5
+17:00,Ligeirinho Sta. Felicidade,OB0030,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.16,74.64,25.5,15.3
+17:00,Expresso Circular Centro,OB0031,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.43,75.8,21.5,23.2
+17:00,Ligeirinho Capão Raso,OB0032,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.74,76.31,24.4,17.3
+17:00,Ligeirinho Sta. Felicidade,OB0033,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.2,77.44,24.0,18.0
+17:00,Ligeirinho Sta. Felicidade,OB0034,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.54,75.47,25.8,14.9
+17:00,Ligeirinho Centenário,OB0035,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.86,75.16,20.7,25.2
+17:00,Ligeirinho Capão Raso,OB0036,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.72,75.03,24.1,17.8
+17:00,Ligeirinho Capão Raso,OB0037,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.15,75.76,23.9,18.2
+17:00,Ligeirinho Centenário,OB0038,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.76,76.78,28.0,11.5
+17:00,Ligeirinho Centenário,OB0039,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.43,75.36,20.4,25.9
+17:00,Ligeirinho Capão Raso,OB0040,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.02,77.39,24.3,17.4
+17:00,Bi-articulado Eixo Sul,OB0041,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.21,60.92,21.0,24.5
+17:00,Ligeirinho Capão Raso,OB0042,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.89,61.94,24.3,17.4
+17:00,Ligeirinho Centenário,OB0043,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.56,62.2,26.6,13.6
+17:00,Expresso Circular Centro,OB0044,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.63,62.12,24.1,17.8
+17:00,Bi-articulado Eixo Sul,OB0045,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.05,61.3,20.3,26.2
+17:00,Ligeirinho Centenário,OB0046,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.64,61.11,21.6,23.0
+17:00,Ligeirinho Capão Raso,OB0047,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.5,61.5,20.8,24.8
+17:00,Ligeirinho Centenário,OB0048,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.43,63.2,24.6,16.9
+17:00,Ligeirinho Centenário,OB0049,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.1,62.46,19.9,27.2
+17:00,Ligeirinho Sta. Felicidade,OB0050,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.68,63.37,20.6,25.4
+17:00,Ligeirinho Capão Raso,OB0051,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.25,62.77,20.5,25.7
+17:00,Ligeirinho Capão Raso,OB0052,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.98,61.21,26.7,13.4
+17:00,Ligeirinho Centenário,OB0053,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.14,61.97,26.1,14.3
+17:00,Ligeirinho Capão Raso,OB0054,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.64,62.14,27.2,12.6
+17:00,Ligeirinho Capão Raso,OB0055,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.56,60.8,26.4,13.9
+17:00,Ligeirinho Capão Raso,OB0056,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.36,60.92,24.1,17.8
+17:00,Expresso Circular Centro,OB0057,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.7,62.29,20.7,25.1
+17:00,Ligeirinho Sta. Felicidade,OB0058,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.5,60.74,25.2,15.9
+17:00,Bi-articulado Eixo Sul,OB0059,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.33,63.2,22.9,20.1
+17:00,Ligeirinho Capão Raso,OB0060,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.37,62.25,20.2,26.4
+17:15,Expresso Circular Centro,OB0061,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.11,92.87,22.8,20.4
+17:15,Ligeirinho Centenário,OB0062,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.32,92.84,21.8,22.5
+17:15,Bi-articulado Eixo Sul,OB0063,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.39,92.09,25.3,15.7
+17:15,Bi-articulado Eixo Sul,OB0064,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.09,92.59,21.1,24.3
+17:15,Ligeirinho Capão Raso,OB0065,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.68,93.4,21.2,24.0
+17:15,Ligeirinho Sta. Felicidade,OB0066,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.17,92.13,25.0,16.1
+17:15,Ligeirinho Centenário,OB0067,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.82,90.93,26.9,13.1
+17:15,Ligeirinho Centenário,OB0068,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.43,91.42,21.3,23.7
+17:15,Ligeirinho Capão Raso,OB0069,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.58,91.11,23.1,19.7
+17:15,Bi-articulado Eixo Sul,OB0070,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.05,92.6,21.5,23.2
+17:15,Ligeirinho Centenário,OB0071,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.21,92.32,24.9,16.4
+17:15,Ligeirinho Sta. Felicidade,OB0072,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.14,92.03,22.1,21.9
+17:15,Ligeirinho Centenário,OB0073,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.8,90.56,21.0,24.5
+17:15,Ligeirinho Sta. Felicidade,OB0074,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.3,90.63,24.4,17.3
+17:15,Bi-articulado Eixo Sul,OB0075,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.83,91.94,20.7,25.2
+17:15,Ligeirinho Sta. Felicidade,OB0076,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.13,91.08,23.2,19.5
+17:15,Ligeirinho Centenário,OB0077,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.63,92.55,19.9,27.2
+17:15,Ligeirinho Sta. Felicidade,OB0078,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.81,91.07,20.5,25.6
+17:15,Ligeirinho Sta. Felicidade,OB0079,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.43,91.75,21.7,22.7
+17:15,Ligeirinho Capão Raso,OB0080,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.59,92.65,22.3,21.4
+17:15,Ligeirinho Centenário,OB0081,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.91,75.86,19.5,28.3
+17:15,Expresso Circular Centro,OB0082,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.16,76.4,20.0,27.1
+17:15,Ligeirinho Capão Raso,OB0083,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.69,75.06,22.7,20.5
+17:15,Ligeirinho Centenário,OB0084,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.43,76.62,25.2,15.9
+17:15,Bi-articulado Eixo Sul,OB0085,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.11,74.93,19.9,27.3
+17:15,Ligeirinho Sta. Felicidade,OB0086,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.4,76.79,25.2,15.9
+17:15,Bi-articulado Eixo Sul,OB0087,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.29,75.26,24.2,17.7
+17:15,Ligeirinho Sta. Felicidade,OB0088,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.48,76.04,23.3,19.3
+17:15,Expresso Circular Centro,OB0089,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.07,76.86,23.1,19.8
+17:15,Bi-articulado Eixo Sul,OB0090,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.34,76.8,22.8,20.4
+17:15,Ligeirinho Sta. Felicidade,OB0091,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.87,74.6,21.2,23.9
+17:15,Ligeirinho Centenário,OB0092,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.46,75.06,21.7,22.9
+17:15,Expresso Circular Centro,OB0093,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.32,77.21,27.4,12.4
+17:15,Expresso Circular Centro,OB0094,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.62,75.81,20.8,24.8
+17:15,Ligeirinho Capão Raso,OB0095,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.05,77.4,20.5,25.6
+17:15,Ligeirinho Sta. Felicidade,OB0096,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.84,75.63,25.2,15.8
+17:15,Ligeirinho Centenário,OB0097,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.71,75.77,24.0,18.0
+17:15,Ligeirinho Centenário,OB0098,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.5,76.51,25.0,16.3
+17:15,Bi-articulado Eixo Sul,OB0099,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.06,76.18,20.0,26.9
+17:15,Expresso Circular Centro,OB0100,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.99,75.37,27.6,12.2
+17:15,Bi-articulado Eixo Sul,OB0101,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.11,62.03,24.5,17.1
+17:15,Bi-articulado Eixo Sul,OB0102,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.77,62.86,19.9,27.1
+17:15,Ligeirinho Capão Raso,OB0103,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.9,63.25,26.0,14.6
+17:15,Ligeirinho Sta. Felicidade,OB0104,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.85,63.2,23.4,19.1
+17:15,Ligeirinho Sta. Felicidade,OB0105,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.58,62.05,20.3,26.2
+17:15,Expresso Circular Centro,OB0106,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.32,62.36,21.2,24.0
+17:15,Ligeirinho Sta. Felicidade,OB0107,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.2,60.74,21.6,23.0
+17:15,Ligeirinho Sta. Felicidade,OB0108,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.62,60.75,24.9,16.4
+17:15,Ligeirinho Centenário,OB0109,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.85,62.49,20.2,26.3
+17:15,Ligeirinho Centenário,OB0110,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.05,60.84,23.6,18.7
+17:15,Expresso Circular Centro,OB0111,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.88,63.15,22.5,21.0
+17:15,Ligeirinho Sta. Felicidade,OB0112,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.32,61.0,20.9,24.7
+17:15,Expresso Circular Centro,OB0113,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.11,62.66,20.7,25.3
+17:15,Ligeirinho Sta. Felicidade,OB0114,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.0,61.35,19.9,27.2
+17:15,Ligeirinho Centenário,OB0115,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.45,61.95,24.7,16.8
+17:15,Bi-articulado Eixo Sul,OB0116,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.17,63.38,20.0,27.1
+17:15,Ligeirinho Capão Raso,OB0117,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.49,63.28,26.0,14.6
+17:15,Expresso Circular Centro,OB0118,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.81,62.17,21.3,23.7
+17:15,Bi-articulado Eixo Sul,OB0119,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.01,61.14,21.6,23.1
+17:15,Ligeirinho Capão Raso,OB0120,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.25,61.13,23.4,19.2
+17:30,Ligeirinho Centenário,OB0121,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.78,90.98,25.2,15.9
+17:30,Expresso Circular Centro,OB0122,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.73,93.13,26.0,14.5
+17:30,Ligeirinho Centenário,OB0123,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.97,93.04,24.3,17.4
+17:30,Ligeirinho Sta. Felicidade,OB0124,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.55,91.25,25.7,15.0
+17:30,Bi-articulado Eixo Sul,OB0125,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.92,91.75,25.3,15.7
+17:30,Ligeirinho Centenário,OB0126,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.39,91.63,23.8,18.4
+17:30,Ligeirinho Sta. Felicidade,OB0127,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.38,91.34,20.6,25.5
+17:30,Expresso Circular Centro,OB0128,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.39,92.2,25.1,16.1
+17:30,Bi-articulado Eixo Sul,OB0129,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.17,90.73,26.0,14.6
+17:30,Ligeirinho Capão Raso,OB0130,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.54,93.1,21.8,22.6
+17:30,Ligeirinho Sta. Felicidade,OB0131,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.64,91.79,20.2,26.4
+17:30,Ligeirinho Centenário,OB0132,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.96,92.4,20.1,26.7
+17:30,Bi-articulado Eixo Sul,OB0133,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.15,93.12,21.1,24.1
+17:30,Ligeirinho Capão Raso,OB0134,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.35,91.82,19.4,28.6
+17:30,Bi-articulado Eixo Sul,OB0135,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.14,90.7,24.0,18.0
+17:30,Ligeirinho Capão Raso,OB0136,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.12,91.08,20.4,25.9
+17:30,Ligeirinho Capão Raso,OB0137,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.78,93.28,23.1,19.7
+17:30,Ligeirinho Capão Raso,OB0138,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.18,91.14,21.6,22.9
+17:30,Ligeirinho Capão Raso,OB0139,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.76,92.32,19.8,27.6
+17:30,Bi-articulado Eixo Sul,OB0140,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.34,92.86,20.7,25.2
+17:30,Expresso Circular Centro,OB0141,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.68,77.09,19.6,28.0
+17:30,Ligeirinho Sta. Felicidade,OB0142,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.53,77.34,24.2,17.7
+17:30,Ligeirinho Sta. Felicidade,OB0143,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.16,76.66,24.5,17.0
+17:30,Bi-articulado Eixo Sul,OB0144,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.92,76.33,19.9,27.4
+17:30,Ligeirinho Capão Raso,OB0145,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.18,74.56,19.4,28.7
+17:30,Ligeirinho Capão Raso,OB0146,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.98,76.94,26.6,13.5
+17:30,Ligeirinho Sta. Felicidade,OB0147,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.22,76.74,21.0,24.5
+17:30,Ligeirinho Capão Raso,OB0148,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.21,75.98,24.1,17.9
+17:30,Ligeirinho Sta. Felicidade,OB0149,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.65,76.75,23.4,19.2
+17:30,Bi-articulado Eixo Sul,OB0150,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.75,74.99,19.5,28.4
+17:30,Ligeirinho Sta. Felicidade,OB0151,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.94,77.12,22.9,20.1
+17:30,Bi-articulado Eixo Sul,OB0152,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.42,74.83,23.5,18.9
+17:30,Expresso Circular Centro,OB0153,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.26,77.02,25.9,14.7
+17:30,Expresso Circular Centro,OB0154,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.73,75.9,23.0,20.0
+17:30,Ligeirinho Sta. Felicidade,OB0155,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.42,74.86,26.5,13.7
+17:30,Expresso Circular Centro,OB0156,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.19,75.36,19.7,27.7
+17:30,Ligeirinho Centenário,OB0157,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.87,74.5,23.0,19.9
+17:30,Bi-articulado Eixo Sul,OB0158,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.17,77.39,24.7,16.7
+17:30,Bi-articulado Eixo Sul,OB0159,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.53,76.86,23.7,18.6
+17:30,Bi-articulado Eixo Sul,OB0160,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.26,75.89,26.4,14.0
+17:30,Ligeirinho Centenário,OB0161,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.27,62.99,21.6,23.0
+17:30,Ligeirinho Centenário,OB0162,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.59,62.42,25.5,15.3
+17:30,Expresso Circular Centro,OB0163,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.38,61.72,27.4,12.4
+17:30,Ligeirinho Capão Raso,OB0164,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.56,61.17,21.7,22.8
+17:30,Ligeirinho Sta. Felicidade,OB0165,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.19,63.36,20.0,27.0
+17:30,Expresso Circular Centro,OB0166,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.92,61.24,22.6,20.8
+17:30,Ligeirinho Centenário,OB0167,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.94,62.0,22.2,21.7
+17:30,Ligeirinho Sta. Felicidade,OB0168,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.51,61.54,24.2,17.6
+17:30,Expresso Circular Centro,OB0169,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.37,61.93,25.6,15.2
+17:30,Ligeirinho Sta. Felicidade,OB0170,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.18,60.88,20.7,25.2
+17:30,Ligeirinho Centenário,OB0171,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.64,61.5,20.3,26.1
+17:30,Expresso Circular Centro,OB0172,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.34,62.38,22.9,20.1
+17:30,Ligeirinho Centenário,OB0173,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.09,61.46,21.0,24.5
+17:30,Ligeirinho Capão Raso,OB0174,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.5,62.88,19.6,28.2
+17:30,Ligeirinho Centenário,OB0175,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.06,62.5,27.2,12.6
+17:30,Ligeirinho Centenário,OB0176,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.53,63.03,20.1,26.6
+17:30,Ligeirinho Capão Raso,OB0177,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.41,63.04,21.2,23.9
+17:30,Ligeirinho Centenário,OB0178,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.66,63.4,20.0,26.9
+17:30,Bi-articulado Eixo Sul,OB0179,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.17,61.03,26.7,13.4
+17:30,Expresso Circular Centro,OB0180,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.95,60.65,20.4,25.8
+17:45,Ligeirinho Sta. Felicidade,OB0181,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.78,92.58,20.3,26.2
+17:45,Expresso Circular Centro,OB0182,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.21,91.31,23.4,19.1
+17:45,Ligeirinho Centenário,OB0183,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.53,91.73,22.4,21.3
+17:45,Ligeirinho Centenário,OB0184,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.23,90.53,20.1,26.8
+17:45,Expresso Circular Centro,OB0185,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.87,92.22,26.7,13.5
+17:45,Ligeirinho Sta. Felicidade,OB0186,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.17,90.81,25.6,15.2
+17:45,Ligeirinho Capão Raso,OB0187,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.12,92.11,26.5,13.7
+17:45,Ligeirinho Sta. Felicidade,OB0188,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.84,91.49,22.4,21.3
+17:45,Bi-articulado Eixo Sul,OB0189,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.53,91.05,20.3,26.3
+17:45,Bi-articulado Eixo Sul,OB0190,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.33,90.85,19.9,27.2
+17:45,Ligeirinho Sta. Felicidade,OB0191,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.6,90.75,22.8,20.4
+17:45,Expresso Circular Centro,OB0192,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.18,92.49,20.7,25.1
+17:45,Ligeirinho Centenário,OB0193,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.63,91.71,20.4,25.9
+17:45,Ligeirinho Sta. Felicidade,OB0194,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.36,92.09,21.7,22.7
+17:45,Bi-articulado Eixo Sul,OB0195,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.85,93.45,26.0,14.6
+17:45,Bi-articulado Eixo Sul,OB0196,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.35,91.98,23.6,18.8
+17:45,Ligeirinho Sta. Felicidade,OB0197,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.35,91.37,23.3,19.3
+17:45,Ligeirinho Sta. Felicidade,OB0198,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.32,92.88,19.3,28.8
+17:45,Ligeirinho Sta. Felicidade,OB0199,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.77,93.43,27.4,12.5
+17:45,Ligeirinho Capão Raso,OB0200,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.55,91.68,22.3,21.4
+17:45,Ligeirinho Sta. Felicidade,OB0201,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.97,76.35,19.5,28.4
+17:45,Expresso Circular Centro,OB0202,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.74,76.9,26.1,14.3
+17:45,Ligeirinho Centenário,OB0203,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.13,76.56,25.0,16.2
+17:45,Bi-articulado Eixo Sul,OB0204,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.57,74.77,25.8,14.9
+17:45,Ligeirinho Centenário,OB0205,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.88,77.07,19.5,28.5
+17:45,Expresso Circular Centro,OB0206,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.23,76.73,20.8,24.9
+17:45,Expresso Circular Centro,OB0207,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.6,74.53,24.2,17.6
+17:45,Ligeirinho Capão Raso,OB0208,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.57,75.84,20.2,26.5
+17:45,Ligeirinho Capão Raso,OB0209,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.04,75.22,26.5,13.8
+17:45,Bi-articulado Eixo Sul,OB0210,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.79,77.32,20.1,26.6
+17:45,Ligeirinho Centenário,OB0211,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.53,77.4,27.2,12.7
+17:45,Expresso Circular Centro,OB0212,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.61,75.43,20.2,26.4
+17:45,Ligeirinho Centenário,OB0213,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.34,75.37,20.0,27.0
+17:45,Expresso Circular Centro,OB0214,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.7,75.16,23.9,18.3
+17:45,Bi-articulado Eixo Sul,OB0215,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.86,77.01,19.5,28.4
+17:45,Expresso Circular Centro,OB0216,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.04,77.43,22.7,20.6
+17:45,Bi-articulado Eixo Sul,OB0217,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.84,75.5,22.7,20.5
+17:45,Bi-articulado Eixo Sul,OB0218,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.06,76.61,19.1,29.5
+17:45,Ligeirinho Sta. Felicidade,OB0219,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.63,77.43,26.8,13.4
+17:45,Expresso Circular Centro,OB0220,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.41,75.54,19.7,27.8
+17:45,Ligeirinho Capão Raso,OB0221,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.48,63.28,20.1,26.7
+17:45,Ligeirinho Capão Raso,OB0222,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.32,62.13,25.5,15.3
+17:45,Ligeirinho Sta. Felicidade,OB0223,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.8,60.71,23.6,18.8
+17:45,Ligeirinho Centenário,OB0224,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.4,61.11,24.6,16.8
+17:45,Ligeirinho Sta. Felicidade,OB0225,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.97,63.02,23.2,19.6
+17:45,Ligeirinho Sta. Felicidade,OB0226,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.57,61.39,20.2,26.5
+17:45,Ligeirinho Capão Raso,OB0227,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.14,62.78,20.0,26.9
+17:45,Ligeirinho Sta. Felicidade,OB0228,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.75,62.11,22.7,20.7
+17:45,Expresso Circular Centro,OB0229,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.88,61.94,21.3,23.6
+17:45,Ligeirinho Centenário,OB0230,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.84,62.96,26.8,13.3
+17:45,Expresso Circular Centro,OB0231,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.23,61.72,25.7,15.0
+17:45,Ligeirinho Centenário,OB0232,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.32,61.7,26.4,13.9
+17:45,Ligeirinho Capão Raso,OB0233,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.84,61.29,21.5,23.1
+17:45,Ligeirinho Sta. Felicidade,OB0234,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.99,63.2,20.0,26.9
+17:45,Bi-articulado Eixo Sul,OB0235,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.11,61.52,25.0,16.1
+17:45,Ligeirinho Sta. Felicidade,OB0236,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.37,61.16,19.3,28.9
+17:45,Ligeirinho Centenário,OB0237,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.24,61.09,20.1,26.8
+17:45,Expresso Circular Centro,OB0238,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.48,62.19,22.0,22.2
+17:45,Bi-articulado Eixo Sul,OB0239,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.48,63.34,20.1,26.8
+17:45,Ligeirinho Centenário,OB0240,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.17,63.38,21.9,22.4
+18:00,Ligeirinho Centenário,OB0241,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.24,93.3,23.4,19.2
+18:00,Ligeirinho Sta. Felicidade,OB0242,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.03,92.53,24.0,18.0
+18:00,Ligeirinho Capão Raso,OB0243,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.39,92.95,21.1,24.1
+18:00,Ligeirinho Centenário,OB0244,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.89,92.77,26.5,13.7
+18:00,Expresso Circular Centro,OB0245,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.7,92.37,27.5,12.2
+18:00,Expresso Circular Centro,OB0246,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.55,91.42,21.7,22.7
+18:00,Bi-articulado Eixo Sul,OB0247,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.44,92.48,22.5,21.0
+18:00,Ligeirinho Sta. Felicidade,OB0248,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.62,91.06,20.9,24.6
+18:00,Ligeirinho Sta. Felicidade,OB0249,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.31,93.21,20.9,24.6
+18:00,Ligeirinho Capão Raso,OB0250,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.55,91.52,20.5,25.8
+18:00,Bi-articulado Eixo Sul,OB0251,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.13,93.04,20.8,24.9
+18:00,Expresso Circular Centro,OB0252,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.37,92.84,20.8,25.0
+18:00,Ligeirinho Centenário,OB0253,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.28,92.74,21.1,24.2
+18:00,Bi-articulado Eixo Sul,OB0254,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.49,92.83,27.6,12.1
+18:00,Ligeirinho Centenário,OB0255,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.79,92.56,23.9,18.3
+18:00,Bi-articulado Eixo Sul,OB0256,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.97,91.25,20.2,26.6
+18:00,Ligeirinho Sta. Felicidade,OB0257,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.75,92.88,22.5,21.0
+18:00,Ligeirinho Capão Raso,OB0258,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.7,92.07,24.3,17.4
+18:00,Expresso Circular Centro,OB0259,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.99,91.54,21.3,23.6
+18:00,Ligeirinho Centenário,OB0260,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.17,90.53,22.2,21.7
+18:00,Expresso Circular Centro,OB0261,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.71,75.45,27.2,12.8
+18:00,Ligeirinho Centenário,OB0262,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.51,74.64,26.7,13.5
+18:00,Ligeirinho Capão Raso,OB0263,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.85,74.66,28.1,11.5
+18:00,Ligeirinho Sta. Felicidade,OB0264,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.96,75.57,25.2,15.9
+18:00,Bi-articulado Eixo Sul,OB0265,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.59,76.26,21.5,23.3
+18:00,Ligeirinho Capão Raso,OB0266,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.99,76.73,23.6,18.7
+18:00,Ligeirinho Centenário,OB0267,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.33,77.03,19.7,27.8
+18:00,Ligeirinho Capão Raso,OB0268,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.06,76.32,21.5,23.3
+18:00,Ligeirinho Capão Raso,OB0269,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.6,74.77,21.3,23.8
+18:00,Ligeirinho Capão Raso,OB0270,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.34,75.53,26.3,14.0
+18:00,Bi-articulado Eixo Sul,OB0271,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.52,76.34,22.0,22.0
+18:00,Expresso Circular Centro,OB0272,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.9,75.07,25.1,16.0
+18:00,Bi-articulado Eixo Sul,OB0273,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.22,76.14,21.4,23.5
+18:00,Expresso Circular Centro,OB0274,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.99,75.86,23.1,19.8
+18:00,Ligeirinho Sta. Felicidade,OB0275,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.31,76.39,26.1,14.4
+18:00,Expresso Circular Centro,OB0276,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.1,76.33,24.2,17.6
+18:00,Expresso Circular Centro,OB0277,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.23,74.91,27.5,12.3
+18:00,Expresso Circular Centro,OB0278,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.36,76.33,19.6,28.1
+18:00,Expresso Circular Centro,OB0279,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.89,76.6,20.0,27.0
+18:00,Ligeirinho Centenário,OB0280,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.28,76.38,20.2,26.5
+18:00,Ligeirinho Capão Raso,OB0281,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.1,62.35,23.7,18.6
+18:00,Ligeirinho Centenário,OB0282,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.2,63.3,24.0,18.0
+18:00,Ligeirinho Centenário,OB0283,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.23,60.54,23.3,19.3
+18:00,Bi-articulado Eixo Sul,OB0284,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.85,62.65,19.9,27.3
+18:00,Bi-articulado Eixo Sul,OB0285,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.67,60.87,20.5,25.8
+18:00,Ligeirinho Capão Raso,OB0286,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.2,62.32,20.9,24.8
+18:00,Expresso Circular Centro,OB0287,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.73,61.12,28.0,11.6
+18:00,Ligeirinho Capão Raso,OB0288,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.18,62.29,25.5,15.4
+18:00,Bi-articulado Eixo Sul,OB0289,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.03,61.8,20.3,26.3
+18:00,Expresso Circular Centro,OB0290,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.35,62.61,21.2,23.9
+18:00,Bi-articulado Eixo Sul,OB0291,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.8,60.67,22.2,21.6
+18:00,Ligeirinho Centenário,OB0292,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.45,62.09,21.8,22.5
+18:00,Bi-articulado Eixo Sul,OB0293,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.84,63.11,25.9,14.6
+18:00,Ligeirinho Centenário,OB0294,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.09,61.36,20.9,24.7
+18:00,Bi-articulado Eixo Sul,OB0295,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.03,63.37,20.2,26.4
+18:00,Ligeirinho Capão Raso,OB0296,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.24,63.45,22.1,21.8
+18:00,Expresso Circular Centro,OB0297,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.96,63.17,27.9,11.8
+18:00,Ligeirinho Capão Raso,OB0298,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.72,61.99,22.8,20.3
+18:00,Expresso Circular Centro,OB0299,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.09,61.16,21.6,23.0
+18:00,Expresso Circular Centro,OB0300,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.91,61.61,22.8,20.4
+18:15,Expresso Circular Centro,OB0301,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.44,93.37,26.0,14.6
+18:15,Ligeirinho Sta. Felicidade,OB0302,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.1,93.12,24.7,16.7
+18:15,Ligeirinho Centenário,OB0303,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.97,92.56,25.0,16.3
+18:15,Ligeirinho Sta. Felicidade,OB0304,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.2,92.78,27.1,12.9
+18:15,Ligeirinho Capão Raso,OB0305,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.59,92.08,20.7,25.1
+18:15,Ligeirinho Centenário,OB0306,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.17,93.41,20.7,25.2
+18:15,Ligeirinho Centenário,OB0307,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.77,91.47,25.1,16.0
+18:15,Ligeirinho Sta. Felicidade,OB0308,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.11,92.79,24.0,18.0
+18:15,Ligeirinho Sta. Felicidade,OB0309,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.07,90.76,20.3,26.3
+18:15,Bi-articulado Eixo Sul,OB0310,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.86,91.6,27.2,12.8
+18:15,Ligeirinho Centenário,OB0311,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.7,91.08,27.7,12.0
+18:15,Bi-articulado Eixo Sul,OB0312,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.04,92.46,27.5,12.3
+18:15,Expresso Circular Centro,OB0313,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.91,92.15,22.0,22.1
+18:15,Expresso Circular Centro,OB0314,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.83,90.71,23.6,18.8
+18:15,Expresso Circular Centro,OB0315,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.52,93.32,20.9,24.6
+18:15,Expresso Circular Centro,OB0316,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.47,91.16,24.0,17.9
+18:15,Ligeirinho Centenário,OB0317,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.88,92.16,21.4,23.5
+18:15,Expresso Circular Centro,OB0318,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.92,90.9,20.3,26.2
+18:15,Bi-articulado Eixo Sul,OB0319,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.99,91.59,21.1,24.2
+18:15,Ligeirinho Capão Raso,OB0320,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.73,90.87,24.9,16.4
+18:15,Ligeirinho Capão Raso,OB0321,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.29,77.32,21.3,23.8
+18:15,Bi-articulado Eixo Sul,OB0322,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.0,75.61,26.9,13.2
+18:15,Ligeirinho Sta. Felicidade,OB0323,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.65,76.27,22.6,20.7
+18:15,Expresso Circular Centro,OB0324,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.85,76.56,26.4,13.8
+18:15,Expresso Circular Centro,OB0325,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.87,76.77,22.9,20.2
+18:15,Ligeirinho Capão Raso,OB0326,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.47,74.61,23.4,19.1
+18:15,Ligeirinho Centenário,OB0327,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.71,76.48,26.9,13.1
+18:15,Ligeirinho Sta. Felicidade,OB0328,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.73,75.42,26.0,14.5
+18:15,Bi-articulado Eixo Sul,OB0329,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.39,74.8,21.2,23.9
+18:15,Ligeirinho Centenário,OB0330,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.1,75.43,28.1,11.4
+18:15,Ligeirinho Centenário,OB0331,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.16,76.07,26.5,13.7
+18:15,Bi-articulado Eixo Sul,OB0332,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.91,77.09,27.7,12.0
+18:15,Ligeirinho Centenário,OB0333,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.24,76.68,28.1,11.5
+18:15,Ligeirinho Sta. Felicidade,OB0334,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.28,76.43,20.8,24.9
+18:15,Expresso Circular Centro,OB0335,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.26,76.42,28.3,11.2
+18:15,Ligeirinho Sta. Felicidade,OB0336,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.65,74.63,24.7,16.7
+18:15,Ligeirinho Capão Raso,OB0337,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.24,75.5,25.0,16.2
+18:15,Ligeirinho Sta. Felicidade,OB0338,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.8,75.58,23.1,19.8
+18:15,Bi-articulado Eixo Sul,OB0339,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.46,77.19,27.3,12.5
+18:15,Ligeirinho Sta. Felicidade,OB0340,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.43,76.07,22.4,21.1
+18:15,Expresso Circular Centro,OB0341,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.0,61.17,20.1,26.6
+18:15,Ligeirinho Centenário,OB0342,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.44,63.32,24.6,16.9
+18:15,Ligeirinho Centenário,OB0343,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.36,62.98,24.5,17.1
+18:15,Ligeirinho Centenário,OB0344,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.35,61.87,22.3,21.5
+18:15,Bi-articulado Eixo Sul,OB0345,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.2,61.65,27.8,11.8
+18:15,Ligeirinho Centenário,OB0346,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.05,62.21,25.3,15.7
+18:15,Ligeirinho Capão Raso,OB0347,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.76,63.29,20.4,26.1
+18:15,Bi-articulado Eixo Sul,OB0348,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.6,61.51,27.0,13.0
+18:15,Ligeirinho Sta. Felicidade,OB0349,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.71,62.58,27.9,11.7
+18:15,Ligeirinho Sta. Felicidade,OB0350,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.99,61.24,22.7,20.5
+18:15,Ligeirinho Centenário,OB0351,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.34,61.03,26.1,14.4
+18:15,Ligeirinho Sta. Felicidade,OB0352,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.54,60.63,28.3,11.2
+18:15,Bi-articulado Eixo Sul,OB0353,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.12,61.6,28.7,10.7
+18:15,Ligeirinho Sta. Felicidade,OB0354,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.04,63.4,25.3,15.6
+18:15,Ligeirinho Centenário,OB0355,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.84,62.46,22.1,21.9
+18:15,Ligeirinho Centenário,OB0356,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.5,62.49,26.8,13.4
+18:15,Bi-articulado Eixo Sul,OB0357,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.38,61.03,23.9,18.2
+18:15,Ligeirinho Sta. Felicidade,OB0358,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.7,60.67,20.6,25.5
+18:15,Ligeirinho Sta. Felicidade,OB0359,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.04,61.25,21.1,24.1
+18:15,Ligeirinho Centenário,OB0360,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.32,63.28,20.6,25.5
+18:30,Ligeirinho Centenário,OB0361,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.05,92.72,24.5,17.0
+18:30,Ligeirinho Capão Raso,OB0362,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,23.88,92.75,27.9,11.8
+18:30,Ligeirinho Centenário,OB0363,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.19,93.42,27.8,11.8
+18:30,Expresso Circular Centro,OB0364,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.12,91.96,22.3,21.4
+18:30,Ligeirinho Centenário,OB0365,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.73,91.64,21.2,23.9
+18:30,Bi-articulado Eixo Sul,OB0366,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.94,93.16,25.8,14.8
+18:30,Ligeirinho Capão Raso,OB0367,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.7,92.5,22.7,20.6
+18:30,Ligeirinho Sta. Felicidade,OB0368,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.03,92.72,22.0,22.1
+18:30,Ligeirinho Centenário,OB0369,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.86,91.96,24.1,17.8
+18:30,Ligeirinho Sta. Felicidade,OB0370,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.42,90.96,28.0,11.5
+18:30,Ligeirinho Capão Raso,OB0371,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.1,91.58,28.2,11.4
+18:30,Ligeirinho Capão Raso,OB0372,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.02,93.43,25.5,15.4
+18:30,Ligeirinho Capão Raso,OB0373,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.13,93.18,24.2,17.6
+18:30,Bi-articulado Eixo Sul,OB0374,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.32,91.54,25.5,15.3
+18:30,Ligeirinho Sta. Felicidade,OB0375,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.64,92.22,29.0,10.2
+18:30,Ligeirinho Sta. Felicidade,OB0376,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.97,90.82,21.1,24.1
+18:30,Bi-articulado Eixo Sul,OB0377,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.59,92.38,27.6,12.1
+18:30,Ligeirinho Capão Raso,OB0378,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.16,91.98,22.0,22.1
+18:30,Bi-articulado Eixo Sul,OB0379,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.57,91.78,27.1,12.8
+18:30,Ligeirinho Sta. Felicidade,OB0380,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.68,90.96,26.8,13.3
+18:30,Ligeirinho Centenário,OB0381,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.83,76.34,22.8,20.3
+18:30,Ligeirinho Sta. Felicidade,OB0382,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.25,77.13,22.4,21.3
+18:30,Expresso Circular Centro,OB0383,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.73,76.33,24.2,17.6
+18:30,Ligeirinho Centenário,OB0384,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.86,76.72,20.9,24.6
+18:30,Expresso Circular Centro,OB0385,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.67,76.95,23.0,19.9
+18:30,Expresso Circular Centro,OB0386,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.41,76.85,23.7,18.6
+18:30,Expresso Circular Centro,OB0387,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.27,76.75,21.3,23.7
+18:30,Ligeirinho Sta. Felicidade,OB0388,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.65,75.8,25.6,15.3
+18:30,Expresso Circular Centro,OB0389,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.01,74.83,24.3,17.4
+18:30,Ligeirinho Centenário,OB0390,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.24,76.97,27.2,12.7
+18:30,Ligeirinho Sta. Felicidade,OB0391,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.22,76.59,26.9,13.2
+18:30,Ligeirinho Centenário,OB0392,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.94,75.02,24.3,17.5
+18:30,Ligeirinho Centenário,OB0393,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.69,76.05,23.3,19.3
+18:30,Ligeirinho Centenário,OB0394,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.0,77.3,20.9,24.8
+18:30,Ligeirinho Capão Raso,OB0395,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.12,76.61,27.7,12.0
+18:30,Expresso Circular Centro,OB0396,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.37,76.75,22.2,21.6
+18:30,Ligeirinho Centenário,OB0397,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.73,77.43,21.2,23.9
+18:30,Ligeirinho Capão Raso,OB0398,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.81,77.43,24.5,17.1
+18:30,Expresso Circular Centro,OB0399,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.59,76.35,22.7,20.5
+18:30,Expresso Circular Centro,OB0400,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.63,75.74,22.2,21.7
+18:30,Ligeirinho Sta. Felicidade,OB0401,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.39,60.82,23.4,19.2
+18:30,Expresso Circular Centro,OB0402,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.76,61.2,26.2,14.2
+18:30,Ligeirinho Sta. Felicidade,OB0403,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.09,63.19,22.8,20.3
+18:30,Bi-articulado Eixo Sul,OB0404,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.95,60.58,27.1,12.9
+18:30,Bi-articulado Eixo Sul,OB0405,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.88,62.35,21.3,23.8
+18:30,Ligeirinho Sta. Felicidade,OB0406,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.83,61.18,22.7,20.6
+18:30,Expresso Circular Centro,OB0407,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.82,62.97,26.2,14.3
+18:30,Ligeirinho Capão Raso,OB0408,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.92,60.55,28.9,10.3
+18:30,Ligeirinho Sta. Felicidade,OB0409,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.89,60.54,25.8,14.9
+18:30,Ligeirinho Sta. Felicidade,OB0410,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.19,61.48,21.9,22.3
+18:30,Bi-articulado Eixo Sul,OB0411,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.12,60.87,21.4,23.5
+18:30,Ligeirinho Sta. Felicidade,OB0412,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.42,63.33,27.1,12.8
+18:30,Bi-articulado Eixo Sul,OB0413,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.86,61.79,24.5,17.2
+18:30,Ligeirinho Sta. Felicidade,OB0414,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.55,61.74,20.9,24.7
+18:30,Bi-articulado Eixo Sul,OB0415,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.83,61.79,24.6,16.9
+18:30,Expresso Circular Centro,OB0416,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.96,61.77,21.4,23.4
+18:30,Expresso Circular Centro,OB0417,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.06,60.71,23.1,19.7
+18:30,Ligeirinho Capão Raso,OB0418,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.46,61.73,24.2,17.6
+18:30,Bi-articulado Eixo Sul,OB0419,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.79,62.68,22.8,20.5
+18:30,Ligeirinho Capão Raso,OB0420,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.95,63.02,21.0,24.3
+18:45,Ligeirinho Capão Raso,OB0421,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.24,90.77,24.8,16.6
+18:45,Ligeirinho Centenário,OB0422,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.69,92.47,27.9,11.7
+18:45,Expresso Circular Centro,OB0423,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.05,91.72,21.9,22.4
+18:45,Bi-articulado Eixo Sul,OB0424,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,26.34,90.62,22.3,21.4
+18:45,Ligeirinho Centenário,OB0425,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.04,90.86,25.4,15.6
+18:45,Ligeirinho Sta. Felicidade,OB0426,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.27,92.58,21.6,23.1
+18:45,Ligeirinho Centenário,OB0427,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.34,93.31,24.7,16.7
+18:45,Expresso Circular Centro,OB0428,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.46,93.09,28.7,10.6
+18:45,Ligeirinho Sta. Felicidade,OB0429,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,25.44,93.3,24.7,16.7
+18:45,Ligeirinho Sta. Felicidade,OB0430,floriano_kennedy,Praça Zacarias → Alameda Dr. Muricy,24.12,91.13,28.6,10.7
+18:45,Ligeirinho Capão Raso,OB0431,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.69,90.7,21.6,22.9
+18:45,Ligeirinho Centenário,OB0432,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.0,90.73,28.0,11.5
+18:45,Ligeirinho Sta. Felicidade,OB0433,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,26.18,91.15,29.5,9.6
+18:45,Expresso Circular Centro,OB0434,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.08,91.74,29.1,10.1
+18:45,Bi-articulado Eixo Sul,OB0435,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,23.72,92.96,21.8,22.5
+18:45,Ligeirinho Capão Raso,OB0436,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.68,93.38,29.3,9.8
+18:45,Ligeirinho Sta. Felicidade,OB0437,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.61,91.41,25.3,15.6
+18:45,Bi-articulado Eixo Sul,OB0438,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.81,91.7,21.3,23.8
+18:45,Bi-articulado Eixo Sul,OB0439,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,24.17,91.15,29.4,9.7
+18:45,Ligeirinho Centenário,OB0440,floriano_kennedy,Alameda Dr. Muricy → Praça Zacarias,25.56,91.74,26.8,13.4
+18:45,Ligeirinho Capão Raso,OB0441,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,89.4,77.43,26.3,14.1
+18:45,Bi-articulado Eixo Sul,OB0442,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.99,74.58,22.1,21.8
+18:45,Ligeirinho Centenário,OB0443,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.68,76.33,22.0,22.1
+18:45,Ligeirinho Sta. Felicidade,OB0444,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.67,77.0,25.2,15.8
+18:45,Ligeirinho Capão Raso,OB0445,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.45,76.97,22.7,20.6
+18:45,Bi-articulado Eixo Sul,OB0446,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.53,76.26,27.9,11.7
+18:45,Ligeirinho Capão Raso,OB0447,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.83,76.56,21.6,23.1
+18:45,Expresso Circular Centro,OB0448,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,86.77,77.36,22.9,20.2
+18:45,Bi-articulado Eixo Sul,OB0449,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,88.45,76.27,26.3,14.1
+18:45,Ligeirinho Capão Raso,OB0450,kennedy_xv,Praça Zacarias → Alameda Dr. Muricy,87.37,75.34,27.8,11.8
+18:45,Bi-articulado Eixo Sul,OB0451,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,87.73,77.38,28.0,11.6
+18:45,Ligeirinho Centenário,OB0452,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.3,75.31,25.1,16.1
+18:45,Ligeirinho Centenário,OB0453,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.02,75.56,26.5,13.7
+18:45,Bi-articulado Eixo Sul,OB0454,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.65,76.68,26.2,14.2
+18:45,Bi-articulado Eixo Sul,OB0455,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.73,75.31,27.8,11.9
+18:45,Ligeirinho Centenário,OB0456,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.77,77.1,22.1,21.8
+18:45,Ligeirinho Capão Raso,OB0457,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.9,75.68,23.5,19.0
+18:45,Expresso Circular Centro,OB0458,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,89.29,76.39,25.4,15.6
+18:45,Bi-articulado Eixo Sul,OB0459,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,88.19,76.59,21.2,23.8
+18:45,Ligeirinho Capão Raso,OB0460,kennedy_xv,Alameda Dr. Muricy → Praça Zacarias,86.59,77.12,28.7,10.6
+18:45,Ligeirinho Capão Raso,OB0461,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.09,61.98,25.8,14.8
+18:45,Ligeirinho Capão Raso,OB0462,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.22,61.38,23.7,18.6
+18:45,Ligeirinho Capão Raso,OB0463,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.83,62.82,28.1,11.4
+18:45,Bi-articulado Eixo Sul,OB0464,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.7,61.74,27.4,12.5
+18:45,Expresso Circular Centro,OB0465,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,93.8,60.61,24.5,17.0
+18:45,Bi-articulado Eixo Sul,OB0466,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,94.62,62.87,25.5,15.4
+18:45,Ligeirinho Centenário,OB0467,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.17,62.47,23.3,19.4
+18:45,Ligeirinho Sta. Felicidade,OB0468,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.9,62.1,22.2,21.7
+18:45,Ligeirinho Sta. Felicidade,OB0469,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,95.05,61.2,26.2,14.3
+18:45,Ligeirinho Sta. Felicidade,OB0470,kennedy_muricy,Praça Zacarias → Alameda Dr. Muricy,96.35,61.25,21.4,23.6
+18:45,Ligeirinho Centenário,OB0471,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.06,61.31,21.3,23.7
+18:45,Expresso Circular Centro,OB0472,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.18,61.8,21.9,22.3
+18:45,Ligeirinho Capão Raso,OB0473,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.92,61.57,23.3,19.4
+18:45,Ligeirinho Capão Raso,OB0474,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.08,61.86,23.0,19.9
+18:45,Expresso Circular Centro,OB0475,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.43,62.21,28.9,10.4
+18:45,Ligeirinho Capão Raso,OB0476,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.73,63.3,29.4,9.8
+18:45,Ligeirinho Sta. Felicidade,OB0477,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,95.06,61.96,27.6,12.1
+18:45,Ligeirinho Capão Raso,OB0478,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,96.06,62.69,22.3,21.4
+18:45,Ligeirinho Centenário,OB0479,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,94.41,63.0,22.8,20.4
+18:45,Ligeirinho Sta. Felicidade,OB0480,kennedy_muricy,Alameda Dr. Muricy → Praça Zacarias,93.7,61.91,24.5,17.1

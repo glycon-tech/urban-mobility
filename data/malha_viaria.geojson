@@ -1,0 +1,141 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "titulo": "Malha viária esquemática do Quadrilátero Central de Curitiba",
+  "coordenadas": "esquemáticas, x→leste, y→norte, escala 0–100",
+  "aviso": "Dados sintéticos gerados por pipeline mock — não são medições reais."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8,
+      30
+     ],
+     [
+      17,
+      63
+     ],
+     [
+      25,
+      92
+     ]
+    ]
+   },
+   "properties": {
+    "id": "floriano",
+    "nome": "Av. Mal. Floriano Peixoto",
+    "vpd_dia_util": 26000,
+    "corredor_brt": false,
+    "origem": "sintético — coordenadas esquemáticas, não georreferenciadas"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      25,
+      92
+     ],
+     [
+      88,
+      76
+     ],
+     [
+      95,
+      62
+     ]
+    ]
+   },
+   "properties": {
+    "id": "kennedy",
+    "nome": "Av. Pres. Kennedy",
+    "vpd_dia_util": 32000,
+    "corredor_brt": true,
+    "origem": "sintético — coordenadas esquemáticas, não georreferenciadas"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      95,
+      62
+     ],
+     [
+      72,
+      35
+     ],
+     [
+      78,
+      8
+     ]
+    ]
+   },
+   "properties": {
+    "id": "muricy",
+    "nome": "Alameda Dr. Muricy / Martim Afonso",
+    "vpd_dia_util": 22000,
+    "corredor_brt": false,
+    "origem": "sintético — coordenadas esquemáticas, não georreferenciadas"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      18,
+      10
+     ],
+     [
+      78,
+      8
+     ]
+    ]
+   },
+   "properties": {
+    "id": "mariano_tourinho",
+    "nome": "Av. Mário Tourinho / Rua Mariano Torres",
+    "vpd_dia_util": 19000,
+    "corredor_brt": false,
+    "origem": "sintético — coordenadas esquemáticas, não georreferenciadas"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8,
+      30
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      88,
+      76
+     ]
+    ]
+   },
+   "properties": {
+    "id": "xv",
+    "nome": "Calçadão da Rua XV de Novembro",
+    "vpd_dia_util": 4000,
+    "corredor_brt": false,
+    "origem": "sintético — coordenadas esquemáticas, não georreferenciadas"
+   }
+  }
+ ]
+}

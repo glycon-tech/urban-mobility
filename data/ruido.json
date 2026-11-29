@@ -1,0 +1,120 @@
+{
+ "modelo": "Semi-empírico simplificado inspirado em CoRTN/FHWA (valores ilustrativos)",
+ "d_m": 7.5,
+ "l_residual_dba": 58.0,
+ "limite_nbr10151_dba": 65,
+ "nos": [
+  {
+   "id": "floriano_mariano",
+   "nome": "Av. Mal. Floriano Peixoto × Rua Mariano Torres (Praça Tiradentes)",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 69.72,
+     "pico_tarde": 69.43
+    },
+    "to_be": {
+     "pico_manha": 69.08,
+     "pico_tarde": 68.77
+    }
+   }
+  },
+  {
+   "id": "xv_floriano",
+   "nome": "Rua XV de Novembro (calçadão) × Av. Mal. Floriano Peixoto",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 68.2,
+     "pico_tarde": 67.9
+    },
+    "to_be": {
+     "pico_manha": 66.53,
+     "pico_tarde": 66.29
+    }
+   }
+  },
+  {
+   "id": "floriano_kennedy",
+   "nome": "Av. Mal. Floriano Peixoto × Av. Pres. Kennedy (Praça Zacarias)",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 72.77,
+     "pico_tarde": 72.16
+    },
+    "to_be": {
+     "pico_manha": 71.37,
+     "pico_tarde": 70.79
+    }
+   }
+  },
+  {
+   "id": "kennedy_xv",
+   "nome": "Av. Pres. Kennedy × Rua XV de Novembro (Praça Rui Barbosa)",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 68.45,
+     "pico_tarde": 68.13
+    },
+    "to_be": {
+     "pico_manha": 67.54,
+     "pico_tarde": 67.23
+    }
+   }
+  },
+  {
+   "id": "kennedy_muricy",
+   "nome": "Av. Pres. Kennedy × Alameda Dr. Muricy",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 70.84,
+     "pico_tarde": 70.43
+    },
+    "to_be": {
+     "pico_manha": 70.58,
+     "pico_tarde": 70.1
+    }
+   }
+  },
+  {
+   "id": "muricy_perneta",
+   "nome": "Alameda Dr. Muricy × Rua Emiliano Perneta",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 67.1,
+     "pico_tarde": 66.88
+    },
+    "to_be": {
+     "pico_manha": 66.53,
+     "pico_tarde": 66.3
+    }
+   }
+  },
+  {
+   "id": "muricy_tourinho",
+   "nome": "Alameda Dr. Muricy / Martim Afonso × Av. Mário Tourinho",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 69.12,
+     "pico_tarde": 68.87
+    },
+    "to_be": {
+     "pico_manha": 68.54,
+     "pico_tarde": 68.27
+    }
+   }
+  },
+  {
+   "id": "tourinho_mariano",
+   "nome": "Av. Mário Tourinho × Rua Mariano Torres",
+   "leq_dba": {
+    "as_is": {
+     "pico_manha": 68.95,
+     "pico_tarde": 68.69
+    },
+    "to_be": {
+     "pico_manha": 68.13,
+     "pico_tarde": 67.88
+    }
+   }
+  }
+ ]
+}

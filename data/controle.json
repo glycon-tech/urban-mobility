@@ -1,0 +1,249 @@
+{
+ "algoritmo": "Max-pressure por aproximação: a cada fim de verde mínimo (15 s) soma-se a fila (em veículos-equivalentes, ônibus = 3) das aproximações de cada fase, com pedestres e ciclistas pela espera acumulada; serve-se a fase de maior pressão, estendida até o gap-out de 3 s (máximo de 60 s). Prioridade BRT: ETA < 20 s ⇒ extensão (até +10 s) ou verde antecipado, no máximo 1 por ônibus por ciclo e inibida com fila transversal > 80 m. Modais ativos: pedestrian recall nas faixas da XV e verde próprio de ciclistas (mínimo 10 s). No mock, o To-Be é representado por plano otimizado por janela de 15 min (split proporcional a y e ciclo de Webster) + efeito BRT.",
+ "topicos_mqtt": [
+  {
+   "topico": "curitiba/quad/{intersection_id}/sensors/{sensor_id}",
+   "direcao": "sensores → controlador",
+   "descricao": "state (occupied/free), vehicle_speed_kmh e contagem por laço"
+  },
+  {
+   "topico": "curitiba/quad/{intersection_id}/presence",
+   "direcao": "câmeras → controlador",
+   "descricao": "pedestres e ciclistas aguardando (contagem, tempo de espera)"
+  },
+  {
+   "topico": "curitiba/quad/{intersection_id}/brt",
+   "direcao": "telemetria URBS → controlador",
+   "descricao": "ETA do próximo ônibus, linha e atraso"
+  },
+  {
+   "topico": "curitiba/quad/{intersection_id}/phase",
+   "direcao": "controlador → simulador/atuadores",
+   "descricao": "fase atual, tempo restante e priorização ativa"
+  },
+  {
+   "topico": "curitiba/quad/{intersection_id}/noise",
+   "direcao": "sensor de ruído → analytics",
+   "descricao": "L_eq de 1 minuto em dB(A)"
+  },
+  {
+   "topico": "curitiba/quad/{intersection_id}/metrics",
+   "direcao": "simulador → analytics",
+   "descricao": "fila, atraso e emissões instantâneas (payload do contrato de dados)"
+  },
+  {
+   "topico": "curitiba/quad/network/kpi",
+   "direcao": "analytics → dashboard",
+   "descricao": "KPIs agregados por janela"
+  }
+ ],
+ "nos": [
+  {
+   "id": "floriano_mariano",
+   "fases": {
+    "a": "Av. Mal. Floriano Peixoto",
+    "b": "Rua Mariano Torres"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 39,
+    "verde_b_s": 39
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 60.58,
+    "verde_a_s": 28.07,
+    "verde_b_s": 20.51
+   },
+   "atuacoes_por_h": 4.0,
+   "onibus_priorizados_dia": 0.0,
+   "espera_onibus_s": {
+    "as_is": null,
+    "to_be": null
+   }
+  },
+  {
+   "id": "xv_floriano",
+   "fases": {
+    "a": "Av. Mal. Floriano Peixoto",
+    "b": "Rua XV de Novembro (calçadão, acesso restrito)"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 39,
+    "verde_b_s": 39
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 60,
+    "verde_a_s": 33,
+    "verde_b_s": 15
+   },
+   "atuacoes_por_h": 24.0,
+   "onibus_priorizados_dia": 0.0,
+   "espera_onibus_s": {
+    "as_is": null,
+    "to_be": null
+   }
+  },
+  {
+   "id": "floriano_kennedy",
+   "fases": {
+    "a": "Av. Pres. Kennedy",
+    "b": "Av. Mal. Floriano Peixoto"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 48,
+    "verde_b_s": 30
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 114.72,
+    "verde_a_s": 56.67,
+    "verde_b_s": 46.05
+   },
+   "atuacoes_por_h": 48.69,
+   "onibus_priorizados_dia": 396.85,
+   "espera_onibus_s": {
+    "as_is": 9.8,
+    "to_be": 14.69
+   }
+  },
+  {
+   "id": "kennedy_xv",
+   "fases": {
+    "a": "Av. Pres. Kennedy",
+    "b": "Rua XV de Novembro (calçadão, acesso restrito)"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 48,
+    "verde_b_s": 30
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 60,
+    "verde_a_s": 33,
+    "verde_b_s": 15
+   },
+   "atuacoes_por_h": 60.0,
+   "onibus_priorizados_dia": 420.75,
+   "espera_onibus_s": {
+    "as_is": 9.8,
+    "to_be": 2.43
+   }
+  },
+  {
+   "id": "kennedy_muricy",
+   "fases": {
+    "a": "Av. Pres. Kennedy",
+    "b": "Alameda Dr. Muricy / Martim Afonso"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 48,
+    "verde_b_s": 30
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 89.98,
+    "verde_a_s": 46.21,
+    "verde_b_s": 31.77
+   },
+   "atuacoes_por_h": 46.07,
+   "onibus_priorizados_dia": 446.53,
+   "espera_onibus_s": {
+    "as_is": 9.8,
+    "to_be": 10.65
+   }
+  },
+  {
+   "id": "muricy_perneta",
+   "fases": {
+    "a": "Alameda Dr. Muricy / Martim Afonso",
+    "b": "Rua Emiliano Perneta (via local)"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 48,
+    "verde_b_s": 30
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 60,
+    "verde_a_s": 31.06,
+    "verde_b_s": 16.94
+   },
+   "atuacoes_por_h": 4.0,
+   "onibus_priorizados_dia": 0.0,
+   "espera_onibus_s": {
+    "as_is": null,
+    "to_be": null
+   }
+  },
+  {
+   "id": "muricy_tourinho",
+   "fases": {
+    "a": "Alameda Dr. Muricy / Martim Afonso",
+    "b": "Av. Mário Tourinho"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 39,
+    "verde_b_s": 39
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 60,
+    "verde_a_s": 25.76,
+    "verde_b_s": 22.24
+   },
+   "atuacoes_por_h": 4.0,
+   "onibus_priorizados_dia": 0.0,
+   "espera_onibus_s": {
+    "as_is": null,
+    "to_be": null
+   }
+  },
+  {
+   "id": "tourinho_mariano",
+   "fases": {
+    "a": "Av. Mário Tourinho",
+    "b": "Rua Mariano Torres"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 48,
+    "verde_b_s": 30
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 60,
+    "verde_a_s": 24.0,
+    "verde_b_s": 24.0
+   },
+   "atuacoes_por_h": 4.0,
+   "onibus_priorizados_dia": 0.0,
+   "espera_onibus_s": {
+    "as_is": null,
+    "to_be": null
+   }
+  },
+  {
+   "id": "xv_candido",
+   "fases": {
+    "a": "pedestres (Calçadão da XV)",
+    "b": "ciclistas"
+   },
+   "plano_asis": {
+    "ciclo_s": 90,
+    "verde_a_s": 30,
+    "verde_b_s": 15
+   },
+   "plano_tobe_pico": {
+    "ciclo_s": 90,
+    "verde_a_s": 40,
+    "verde_b_s": 20
+   },
+   "atuacoes_por_h": 44,
+   "onibus_priorizados_dia": 0,
+   "espera_onibus_s": {
+    "as_is": null,
+    "to_be": null
+   }
+  }
+ ]
+}

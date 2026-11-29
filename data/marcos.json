@@ -1,0 +1,154 @@
+[
+ {
+  "id": "M1",
+  "fase_cdio": "Conceber",
+  "titulo": "Diagnóstico ambiental e caracterização do problema",
+  "objetivo": "Caracterizar a demanda, a malha e os níveis de ruído do Quadrilátero Central a partir de fontes de dados abertas.",
+  "atividades": [
+   "Coleta de dados de tráfego (portal aberto da Prefeitura, IPPUC e contagens manuais de VPD)",
+   "Medição dos níveis de pressão sonora residual e equivalente nos cruzamentos de maior fluxo",
+   "Levantamento topológico e importação de mapas SIG/QGIS para a geração da malha do SUMO"
+  ],
+  "entregavel": "Relatório técnico de diagnóstico ambiental com mapa viário preliminar e arquitetura lógica de dados compartilhados",
+  "status": "produzido (mock)",
+  "docs": "../docs/m1-diagnostico.md",
+  "evidencias": [
+   {
+    "rotulo": "VPD total dos cinco eixos (dia útil)",
+    "valor": 103000
+   },
+   {
+    "rotulo": "Nós mapeados",
+    "valor": 9
+   },
+   {
+    "rotulo": "Trechos monitorados para calibração",
+    "valor": 16
+   },
+   {
+    "rotulo": "L_eq médio dos nós no pico da tarde, As-Is (dB(A))",
+    "valor": 69.1
+   },
+   {
+    "rotulo": "Limite ABNT NBR 10151 (dB(A))",
+    "valor": 65
+   }
+  ]
+ },
+ {
+  "id": "M2",
+  "fase_cdio": "Desenhar",
+  "titulo": "Cenário base As-Is calibrado",
+  "objetivo": "Construir e calibrar o cenário de referência e calcular a pegada de carbono e de poluentes nos picos.",
+  "atividades": [
+   "Construção e calibração do modelo As-Is na simulação",
+   "Calibração por estatística GEH (mínimo de 85 % das vias com GEH < 5)",
+   "Cálculo da pegada de carbono e poluentes totais do cenário de referência nas janelas de pico"
+  ],
+  "entregavel": "Arquivos do cenário base calibrado no SUMO e memorial de cálculo ambiental do cenário de referência",
+  "status": "produzido (mock)",
+  "docs": "../docs/m2-cenario-base.md",
+  "evidencias": [
+   {
+    "rotulo": "Aprovação GEH",
+    "valor": "14/16 (87,5 %)"
+   },
+   {
+    "rotulo": "Maior GEH entre os trechos",
+    "valor": 6.26
+   },
+   {
+    "rotulo": "Atraso médio por veículo no pico da manhã, As-Is (s)",
+    "valor": 26.55
+   },
+   {
+    "rotulo": "CO₂ do dia útil, As-Is (kg)",
+    "valor": 43721.5
+   },
+   {
+    "rotulo": "NOx do dia útil, As-Is (kg)",
+    "valor": 85.43
+   }
+  ]
+ },
+ {
+  "id": "M3",
+  "fase_cdio": "Implementar",
+  "titulo": "Controle semafórico, sensoriamento e comunicação",
+  "objetivo": "Implementar o controle dinâmico por TraCI/Python com prioridade BRT e a rede de sensores MQTT.",
+  "atividades": [
+   "Escrita do código de controle dinâmico dos semáforos (TraCI/Python)",
+   "Arquitetura lógica de sensoriamento e rede de comunicação (tópicos MQTT e malha fechada)",
+   "Integração dos modais ativos (travessia de pedestres no Calçadão da XV e faixas para ciclistas)"
+  ],
+  "entregavel": "Repositório com os algoritmos de controle, arquivos de integração MQTT e esquemáticos do sensoriamento",
+  "status": "produzido (mock)",
+  "docs": "../docs/m3-controle-e-sensoriamento.md",
+  "evidencias": [
+   {
+    "rotulo": "Tópicos MQTT definidos",
+    "valor": 7
+   },
+   {
+    "rotulo": "Nós com prioridade BRT",
+    "valor": 3
+   },
+   {
+    "rotulo": "Payloads de sensores gerados (17:30–18:30)",
+    "valor": 300
+   },
+   {
+    "rotulo": "Laços indutivos por nó",
+    "valor": 4
+   },
+   {
+    "rotulo": "Ônibus priorizados no dia útil",
+    "valor": 1264
+   },
+   {
+    "rotulo": "Espera média de pedestre no calçadão, As-Is → To-Be (s)",
+    "valor": "20.0 → 13.9"
+   }
+  ]
+ },
+ {
+  "id": "M4",
+  "fase_cdio": "Operar",
+  "titulo": "Operação do cenário To-Be e impacto ambiental",
+  "objetivo": "Executar o cenário To-Be e quantificar a redução de filas, atraso, emissões e ruído frente ao As-Is.",
+  "atividades": [
+   "Execução do cenário To-Be com a sinalização inteligente proposta",
+   "Simulação integrada: redução de filas, atraso por veículo e velocidade média da rede",
+   "Quantificação da redução de emissões e da mitigação do ruído urbano"
+  ],
+  "entregavel": "Relatório executivo final com a comparação dos cenários, análise de viabilidade e defesa em banca",
+  "status": "produzido (mock)",
+  "docs": "../docs/m4-operacao.md",
+  "evidencias": [
+   {
+    "rotulo": "Atraso médio no pico da manhã, To-Be vs As-Is (%)",
+    "valor": -27.1
+   },
+   {
+    "rotulo": "Fila máxima no pico da manhã, To-Be vs As-Is (%)",
+    "valor": -21.4
+   },
+   {
+    "rotulo": "Tempo de viagem no pico da manhã, To-Be vs As-Is (%)",
+    "valor": -13.4
+   },
+   {
+    "rotulo": "Velocidade média no pico da tarde, To-Be vs As-Is (%)",
+    "valor": 11.8
+   },
+   {
+    "rotulo": "CO₂ do dia útil, To-Be vs As-Is (%)",
+    "valor": -5.5
+   },
+   {
+    "rotulo": "L_eq médio dos nós no pico da tarde, To-Be (dB(A))",
+    "valor": 68.2
+   }
+  ]
+ }
+]

@@ -1,0 +1,898 @@
+[
+ {
+  "horario": "06:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 13.51
+ },
+ {
+  "horario": "06:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.52
+ },
+ {
+  "horario": "06:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.21
+ },
+ {
+  "horario": "06:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.23
+ },
+ {
+  "horario": "06:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.08
+ },
+ {
+  "horario": "06:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.53,
+  "espera_media_s": 3.22,
+  "atraso_medio_onibus_s": 6.21
+ },
+ {
+  "horario": "06:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 19.15
+ },
+ {
+  "horario": "06:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.16,
+  "espera_media_s": 5.9,
+  "atraso_medio_onibus_s": 12.7
+ },
+ {
+  "horario": "07:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 20.93
+ },
+ {
+  "horario": "07:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 9.0,
+  "espera_media_s": 8.65,
+  "atraso_medio_onibus_s": 19.8
+ },
+ {
+  "horario": "07:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 21.82
+ },
+ {
+  "horario": "07:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 9.0,
+  "espera_media_s": 9.14,
+  "atraso_medio_onibus_s": 21.47
+ },
+ {
+  "horario": "07:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 22.02
+ },
+ {
+  "horario": "07:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 9.0,
+  "espera_media_s": 9.25,
+  "atraso_medio_onibus_s": 21.84
+ },
+ {
+  "horario": "07:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 21.45
+ },
+ {
+  "horario": "07:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 9.0,
+  "espera_media_s": 8.94,
+  "atraso_medio_onibus_s": 20.77
+ },
+ {
+  "horario": "08:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 20.22
+ },
+ {
+  "horario": "08:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 18.97,
+  "espera_media_s": 6.34,
+  "atraso_medio_onibus_s": 14.2
+ },
+ {
+  "horario": "08:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 18.67
+ },
+ {
+  "horario": "08:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.25,
+  "espera_media_s": 5.72,
+  "atraso_medio_onibus_s": 12.07
+ },
+ {
+  "horario": "08:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.08
+ },
+ {
+  "horario": "08:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.53,
+  "espera_media_s": 3.22,
+  "atraso_medio_onibus_s": 6.21
+ },
+ {
+  "horario": "08:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.54
+ },
+ {
+  "horario": "08:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.69,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.38
+ },
+ {
+  "horario": "09:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 14.91
+ },
+ {
+  "horario": "09:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.1
+ },
+ {
+  "horario": "09:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 14.97
+ },
+ {
+  "horario": "09:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.12
+ },
+ {
+  "horario": "09:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.02
+ },
+ {
+  "horario": "09:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.15
+ },
+ {
+  "horario": "09:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.07
+ },
+ {
+  "horario": "09:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.17
+ },
+ {
+  "horario": "10:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.12
+ },
+ {
+  "horario": "10:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.19
+ },
+ {
+  "horario": "10:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.18
+ },
+ {
+  "horario": "10:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.22
+ },
+ {
+  "horario": "10:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.23
+ },
+ {
+  "horario": "10:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.24
+ },
+ {
+  "horario": "10:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.29
+ },
+ {
+  "horario": "10:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.27
+ },
+ {
+  "horario": "11:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.34
+ },
+ {
+  "horario": "11:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.29
+ },
+ {
+  "horario": "11:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.4
+ },
+ {
+  "horario": "11:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.32
+ },
+ {
+  "horario": "11:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.45
+ },
+ {
+  "horario": "11:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.34
+ },
+ {
+  "horario": "11:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.51
+ },
+ {
+  "horario": "11:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.37
+ },
+ {
+  "horario": "12:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.59
+ },
+ {
+  "horario": "12:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.4
+ },
+ {
+  "horario": "12:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.69
+ },
+ {
+  "horario": "12:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.45
+ },
+ {
+  "horario": "12:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.8
+ },
+ {
+  "horario": "12:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.5
+ },
+ {
+  "horario": "12:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.91
+ },
+ {
+  "horario": "12:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.56
+ },
+ {
+  "horario": "13:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.02
+ },
+ {
+  "horario": "13:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.61
+ },
+ {
+  "horario": "13:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.13
+ },
+ {
+  "horario": "13:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.67
+ },
+ {
+  "horario": "13:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.24
+ },
+ {
+  "horario": "13:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.72
+ },
+ {
+  "horario": "13:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.36
+ },
+ {
+  "horario": "13:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.78
+ },
+ {
+  "horario": "14:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.48
+ },
+ {
+  "horario": "14:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.84
+ },
+ {
+  "horario": "14:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.6
+ },
+ {
+  "horario": "14:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.17,
+  "espera_media_s": 3.17,
+  "atraso_medio_onibus_s": 5.91
+ },
+ {
+  "horario": "14:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.72
+ },
+ {
+  "horario": "14:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.14,
+  "espera_media_s": 3.19,
+  "atraso_medio_onibus_s": 5.99
+ },
+ {
+  "horario": "14:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.85
+ },
+ {
+  "horario": "14:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.12,
+  "espera_media_s": 3.2,
+  "atraso_medio_onibus_s": 6.06
+ },
+ {
+  "horario": "15:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.97
+ },
+ {
+  "horario": "15:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.1,
+  "espera_media_s": 3.21,
+  "atraso_medio_onibus_s": 6.14
+ },
+ {
+  "horario": "15:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.1
+ },
+ {
+  "horario": "15:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.08,
+  "espera_media_s": 3.23,
+  "atraso_medio_onibus_s": 6.22
+ },
+ {
+  "horario": "15:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.24
+ },
+ {
+  "horario": "15:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.06,
+  "espera_media_s": 3.24,
+  "atraso_medio_onibus_s": 6.31
+ },
+ {
+  "horario": "15:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.37
+ },
+ {
+  "horario": "15:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.03,
+  "espera_media_s": 3.26,
+  "atraso_medio_onibus_s": 6.39
+ },
+ {
+  "horario": "16:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.51
+ },
+ {
+  "horario": "16:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.01,
+  "espera_media_s": 3.27,
+  "atraso_medio_onibus_s": 6.48
+ },
+ {
+  "horario": "16:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.66
+ },
+ {
+  "horario": "16:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 18.97,
+  "espera_media_s": 3.3,
+  "atraso_medio_onibus_s": 6.58
+ },
+ {
+  "horario": "16:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.8
+ },
+ {
+  "horario": "16:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 18.92,
+  "espera_media_s": 3.32,
+  "atraso_medio_onibus_s": 6.68
+ },
+ {
+  "horario": "16:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.95
+ },
+ {
+  "horario": "16:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 18.88,
+  "espera_media_s": 3.35,
+  "atraso_medio_onibus_s": 6.79
+ },
+ {
+  "horario": "17:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 18.31
+ },
+ {
+  "horario": "17:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.05,
+  "espera_media_s": 3.42,
+  "atraso_medio_onibus_s": 7.04
+ },
+ {
+  "horario": "17:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 18.9
+ },
+ {
+  "horario": "17:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.2,
+  "espera_media_s": 5.81,
+  "atraso_medio_onibus_s": 12.37
+ },
+ {
+  "horario": "17:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 19.57
+ },
+ {
+  "horario": "17:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.08,
+  "espera_media_s": 6.07,
+  "atraso_medio_onibus_s": 13.28
+ },
+ {
+  "horario": "17:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 19.79
+ },
+ {
+  "horario": "17:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.04,
+  "espera_media_s": 6.16,
+  "atraso_medio_onibus_s": 13.59
+ },
+ {
+  "horario": "18:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 18.96
+ },
+ {
+  "horario": "18:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.19,
+  "espera_media_s": 5.83,
+  "atraso_medio_onibus_s": 12.45
+ },
+ {
+  "horario": "18:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 17.78
+ },
+ {
+  "horario": "18:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.29,
+  "espera_media_s": 3.32,
+  "atraso_medio_onibus_s": 6.67
+ },
+ {
+  "horario": "18:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 16.78
+ },
+ {
+  "horario": "18:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.61,
+  "espera_media_s": 3.19,
+  "atraso_medio_onibus_s": 6.02
+ },
+ {
+  "horario": "18:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.93
+ },
+ {
+  "horario": "18:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 30.69,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.57
+ },
+ {
+  "horario": "19:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.37
+ },
+ {
+  "horario": "19:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.3
+ },
+ {
+  "horario": "19:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 15.05
+ },
+ {
+  "horario": "19:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.16
+ },
+ {
+  "horario": "19:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 14.74
+ },
+ {
+  "horario": "19:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 5.02
+ },
+ {
+  "horario": "19:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 14.44
+ },
+ {
+  "horario": "19:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.9
+ },
+ {
+  "horario": "20:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 14.16
+ },
+ {
+  "horario": "20:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.78
+ },
+ {
+  "horario": "20:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 13.89
+ },
+ {
+  "horario": "20:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.67
+ },
+ {
+  "horario": "20:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 13.64
+ },
+ {
+  "horario": "20:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.57
+ },
+ {
+  "horario": "20:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 13.39
+ },
+ {
+  "horario": "20:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.47
+ },
+ {
+  "horario": "21:00",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 13.15
+ },
+ {
+  "horario": "21:00",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.38
+ },
+ {
+  "horario": "21:15",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 12.92
+ },
+ {
+  "horario": "21:15",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.3
+ },
+ {
+  "horario": "21:30",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 12.7
+ },
+ {
+  "horario": "21:30",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.21
+ },
+ {
+  "horario": "21:45",
+  "cenario": "as_is",
+  "onibus_priorizados": 0.0,
+  "espera_media_s": 9.8,
+  "atraso_medio_onibus_s": 12.49
+ },
+ {
+  "horario": "21:45",
+  "cenario": "to_be",
+  "onibus_priorizados": 19.18,
+  "espera_media_s": 3.16,
+  "atraso_medio_onibus_s": 4.13
+ }
+]

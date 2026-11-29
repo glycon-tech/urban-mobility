@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Painel de operação do CPS de mobilidade urbana do Quadrilátero Central de Curitiba — comparação dos cenários As-Is e To-Be. Dados sintéticos.">
+<title>Fluxo Central — Painel de operação · Quadrilátero Central de Curitiba</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pulo" href="#conteudo">Pular para o conteúdo</a>
+<div id="erro-dados" class="erro-dados" role="alert" hidden></div>
+
+<div id="sentinela-barra" class="sentinela-barra" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="topo-linha">
+    <div class="marca">
+      <span class="marca-ponto" aria-hidden="true"></span>
+      <div>
+        <h1 class="marca-nome">Fluxo Central</h1>
+        <p class="marca-sub">Painel de operação · Quadrilátero Central de Curitiba</p>
+      </div>
+    </div>
+    <p id="topo-origem" class="topo-origem"></p>
+    <p id="topo-meta" class="topo-meta"></p>
+    <p class="dica-teclado"><kbd>←</kbd><kbd>→</kbd> mudam o horário · <kbd>1</kbd> As-Is · <kbd>2</kbd> To-Be · <kbd>3</kbd> comparar</p>
+  </div>
+</header>
+
+<div class="barra-controle" role="region" aria-label="Controles do painel">
+  <div class="barra-controle-linha">
+    <span class="selo" title="Todos os números desta página vêm de um pipeline de simulação, não de medições.">
+      <span class="selo-ponto" aria-hidden="true"></span>Dados sintéticos
+    </span>
+
+    <div class="segmentado" role="radiogroup" aria-label="Cenário">
+      <span class="rotulo-campo" aria-hidden="true">Cenário</span>
+      <label><input type="radio" name="cenario" value="as_is"><span>As-Is</span></label>
+      <label><input type="radio" name="cenario" value="to_be"><span>To-Be</span></label>
+      <label><input type="radio" name="cenario" value="comparar"><span>Comparar</span></label>
+    </div>
+
+    <div class="horario">
+      <div class="horario-leitura">
+        <output id="rotulo-janela" class="horario-valor" for="scrubber">—</output>
+        <span id="rotulo-faixa" class="horario-faixa"></span>
+      </div>
+      <div class="trilha-moldura">
+        <div id="trilha" class="trilha" aria-hidden="true"></div>
+        <input id="scrubber" class="scrubber" type="range" min="0" max="63" step="1" value="46"
+               aria-label="Horário do dia, em janelas de 15 minutos das 06:00 às 22:00">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="corpo">
+  <nav id="trilho" class="trilho" aria-label="Seções do painel"></nav>
+
+  <main id="conteudo" class="conteudo">
+
+    <!-- 01 Rede -->
+    <section id="rede" class="secao" aria-labelledby="tit-rede" style="--i:0">
+      <div class="secao-cab">
+        <p class="secao-numero">01</p>
+        <div>
+          <h2 id="tit-rede" class="secao-titulo">Rede</h2>
+          <p class="secao-desc">Indicadores agregados, mapa esquemático do quadrilátero e séries do dia útil (06:00–22:00, janelas de 15 minutos).</p>
+        </div>
+      </div>
+      <div id="kpis" class="kpis" aria-label="Indicadores da rede no horário selecionado"></div>
+
+      <div class="grade">
+        <div class="painel painel-mapa">
+          <div class="painel-cab">
+            <h3 class="painel-titulo">Mapa esquemático</h3>
+            <p class="painel-desc">Coordenadas normalizadas, y para o norte. O tamanho do círculo segue o comprimento da fila; a cor, o grau de saturação.</p>
+          </div>
+          <div id="mapa-moldura" class="mapa-moldura">
+            <div id="mapa" class="mapa"></div>
+            <div id="tooltip-mapa" class="tooltip" role="tooltip" hidden></div>
+          </div>
+          <div id="mapa-legenda" class="legenda"></div>
+        </div>
+
+        <div class="painel painel-series">
+          <div class="painel-cab painel-cab-controles">
+            <div>
+              <h3 class="painel-titulo">Séries do dia</h3>
+              <p class="painel-desc">Arraste sobre o gráfico para mudar o horário.</p>
+            </div>
+            <div id="series-abas" class="segmentado segmentado-pequeno" role="radiogroup" aria-label="Indicador do gráfico"></div>
+          </div>
+          <div id="series-graf" class="graf-moldura"></div>
+          <div class="resumo">
+            <p class="resumo-titulo">Média do indicador por janela</p>
+            <div id="series-resumo" class="resumo-grade" role="list" aria-label="Média do indicador em cada faixa do dia"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Interseções e BRT -->
+    <section id="intersecoes" class="secao" aria-labelledby="tit-intersecoes" style="--i:1">
+      <div class="secao-cab">
+        <p class="secao-numero">02</p>
+        <div>
+          <h2 id="tit-intersecoes" class="secao-titulo">Interseções e corredor BRT</h2>
+          <p class="secao-desc">Ranking dos nós veiculares por comprimento de fila, com o plano semafórico vigente na janela, e o efeito da prioridade de ônibus no corredor da Av. Pres. Kennedy.</p>
+        </div>
+      </div>
+
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab">
+            <h3 class="painel-titulo">Interseções veiculares</h3>
+            <p id="intersecoes-nota" class="painel-desc"></p>
+          </div>
+          <div class="tabela-moldura">
+            <table id="tabela-intersecoes" class="tabela"></table>
+          </div>
+          <h4 class="subtitulo">Calçadão da Rua XV de Novembro — modais ativos</h4>
+          <p class="painel-desc">Nó <code>xv_candido</code> (Rua XV × Cândido Lopes): sem fila veicular; os indicadores são as esperas de pedestres e ciclistas.</p>
+          <div class="tabela-moldura">
+            <table id="tabela-calcadao" class="tabela"></table>
+          </div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-cab painel-cab-controles">
+            <div>
+              <h3 class="painel-titulo">Corredor BRT — Av. Pres. Kennedy</h3>
+              <p class="painel-desc">Ônibus por sinal no corredor, em espera e atraso.</p>
+            </div>
+            <div id="brt-abas" class="segmentado segmentado-pequeno" role="radiogroup" aria-label="Indicador do corredor BRT"></div>
+          </div>
+          <div id="brt-fatos" class="fatos"></div>
+          <div id="brt-graf" class="graf-moldura graf-moldura-baixa"></div>
+          <h4 class="subtitulo">Planos semafóricos dos nós do corredor</h4>
+          <div class="tabela-moldura">
+            <table id="brt-planos" class="tabela"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Ambiente -->
+    <section id="ambiente" class="secao" aria-labelledby="tit-ambiente" style="--i:2">
+      <div class="secao-cab">
+        <p class="secao-numero">03</p>
+        <div>
+          <h2 id="tit-ambiente" class="secao-titulo">Ambiente</h2>
+          <p class="secao-desc">Emissões por poluente e por classe de frota (modelo cinemático simplificado) e níveis de ruído por nó (modelo acústico semi-empírico).</p>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">
+          <h3 class="painel-titulo">Emissões e energia</h3>
+          <p class="painel-desc">Totais por janela: pico da manhã (06:30–09:00), pico da tarde (17:00–19:00) e dia útil (06:00–22:00).</p>
+        </div>
+        <div class="tabela-moldura">
+          <table id="emissoes-tabela" class="tabela"></table>
+        </div>
+      </div>
+
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab painel-cab-controles">
+            <div>
+              <h3 class="painel-titulo">Emissões por classe de frota</h3>
+              <p class="painel-desc">A cor da célula acompanha a participação da classe no poluente selecionado.</p>
+            </div>
+            <div id="classe-abas" class="segmentado segmentado-pequeno" role="radiogroup" aria-label="Poluente"></div>
+          </div>
+          <div class="tabela-moldura">
+            <table id="classe-tabela" class="tabela tabela-heat"></table>
+          </div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-cab painel-cab-controles">
+            <div>
+              <h3 class="painel-titulo">Ruído por nó — L<sub>eq</sub></h3>
+              <p class="painel-desc">dB(A) na borda da calçada, com soma energética do ruído residual.</p>
+            </div>
+            <div id="ruido-abas" class="segmentado segmentado-pequeno" role="radiogroup" aria-label="Janela de pico do ruído"></div>
+          </div>
+          <div id="ruido-resumo" class="fichas" role="list" aria-label="Resumo do ruído na janela de pico"></div>
+          <div id="ruido-barras" class="ruido"></div>
+          <div id="ruido-legenda" class="legenda"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Sensores -->
+    <section id="sensores" class="secao" aria-labelledby="tit-sensores" style="--i:3">
+      <div class="secao-cab">
+        <p class="secao-numero">04</p>
+        <div>
+          <h2 id="tit-sensores" class="secao-titulo">Sensores — stream MQTT</h2>
+          <p class="secao-desc">Payloads no contrato de dados do projeto (uma mensagem por minuto), publicados no tópico <code>…/metrics</code>. O payload segue o horário selecionado no topo.</p>
+        </div>
+      </div>
+
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab painel-cab-controles">
+            <div>
+              <h3 class="painel-titulo">Payload ao vivo</h3>
+              <p id="sensor-topico" class="painel-desc"></p>
+            </div>
+            <div class="controles-linha">
+              <label class="rotulo-campo" for="sensor-no">Nó</label>
+              <select id="sensor-no" class="selecao"></select>
+              <button id="sensor-reproduzir" type="button" class="botao" aria-pressed="false">Reproduzir</button>
+            </div>
+          </div>
+          <div id="sensor-minutos" class="minutos" role="group" aria-label="Minuto dentro da janela de 15 minutos"></div>
+          <div id="sensor-lacos" class="lacos"></div>
+          <div id="sensor-json" class="json-moldura"></div>
+          <div id="sensor-vazio" class="vazio" hidden></div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-cab">
+            <h3 class="painel-titulo">Tópicos MQTT</h3>
+            <p class="painel-desc">Broker local Eclipse Mosquitto (projetado; representado por payloads no mock).</p>
+          </div>
+          <div class="tabela-moldura">
+            <table id="topicos-tabela" class="tabela"></table>
+          </div>
+           <h4 class="subtitulo">Algoritmo de controle (M3)</h4>
+           <p id="controle-algoritmo" class="painel-desc painel-desc-corpo"></p>
+           <div class="simulador-controle" aria-label="Simulação didática do controlador semafórico">
+             <div class="simulador-cab">
+               <div>
+                 <h4 class="subtitulo">Simulação do semáforo</h4>
+                 <p class="painel-desc">Demonstração visual do ciclo To-Be, baseada no nó e na janela selecionados.</p>
+               </div>
+               <button id="controle-simular" type="button" class="botao" aria-pressed="false">Reproduzir</button>
+             </div>
+             <div id="controle-simulacao" class="controle-simulacao"></div>
+           </div>
+         </div>
+      </div>
+    </section>
+
+    <!-- 05 Calibração -->
+    <section id="calibracao" class="secao" aria-labelledby="tit-calibracao" style="--i:4">
+      <div class="secao-cab">
+        <p class="secao-numero">05</p>
+        <div>
+          <h2 id="tit-calibracao" class="secao-titulo">Calibração GEH</h2>
+          <p class="secao-desc">Estatística GEH entre volume simulado e contagem em cada trecho monitorado, no cenário As-Is.</p>
+        </div>
+      </div>
+      <div class="painel">
+        <div class="calibracao-cab">
+          <div id="geh-resumo" class="fatos"></div>
+          <div class="calibracao-segmentos-moldura">
+            <div id="geh-segmentos" class="calibracao-segmentos" role="img" aria-label="Trechos aprovados e reprovados"></div>
+            <p class="legenda-legenda"><span class="quadrado quadrado-ok" aria-hidden="true"></span>aprovado (GEH &lt; 5) <span class="quadrado quadrado-critico" aria-hidden="true"></span>reprovado</p>
+          </div>
+        </div>
+        <div class="tabela-moldura">
+          <table id="geh-tabela" class="tabela"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Arquitetura -->
+    <section id="arquitetura" class="secao" aria-labelledby="tit-arquitetura" style="--i:5">
+      <div class="secao-cab">
+        <p class="secao-numero">06</p>
+        <div>
+          <h2 id="tit-arquitetura" class="secao-titulo">Arquitetura em camadas</h2>
+          <p class="secao-desc">Oito camadas e os fluxos entre elas. Passe o cursor sobre uma camada ou um fluxo para destacá-los.</p>
+        </div>
+      </div>
+      <div class="painel">
+        <div class="legenda legenda-arquitetura">
+          <span class="tag tag-implementado">Código no projeto</span><span class="legenda-texto">executável em <code>pipeline/</code> ou <code>dashboard/</code></span>
+          <span class="tag tag-simulado">Modelo simplificado</span><span class="legenda-texto">representa a tecnologia real sem usar o software original (SUMO, Mosquitto, Wokwi, PHEMlight)</span>
+        </div>
+        <div id="arq" class="arq">
+          <div id="arq-bandas" class="arq-bandas"></div>
+          <svg id="arq-setas" class="arq-setas" aria-hidden="true"></svg>
+          <div id="arq-rotulos" class="arq-rotulos" aria-hidden="true"></div>
+        </div>
+        <h4 class="subtitulo">Fluxos</h4>
+        <div class="tabela-moldura">
+          <table id="fluxos-tabela" class="tabela"></table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="rodape">
+  <p id="rodape-aviso" class="rodape-aviso"></p>
+  <p class="rodape-meta">Fluxo Central — projeto da UC Ciências do Ambiente (UTFPR, 2026/1). HTML, CSS e JavaScript puros, sem dependências externas.</p>
+  <p class="rodape-meta rodape-fontes">Tipografia: <a href="https://ia.net/writer/" rel="external">iA Writer Mono S</a> e iA Writer Quattro S, da iA (modificações do IBM Plex), sob a licença SIL Open Font License 1.1. Os arquivos das fontes e a licença estão em <code>fontes/</code>.</p>
+</footer>
+
+<div id="vivaz" class="sr-only" aria-live="polite"></div>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

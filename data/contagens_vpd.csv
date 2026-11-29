@@ -1,0 +1,17 @@
+trecho_id,no_id,via,sentido,contagem_vph,simulado_vph,geh,aprovado,fonte
+floriano_kennedy_A_1,floriano_kennedy,Av. Pres. Kennedy,Praça Zacarias → Alameda Dr. Muricy,1600,1688,2.17,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+floriano_kennedy_A_2,floriano_kennedy,Av. Pres. Kennedy,Alameda Dr. Muricy → Praça Zacarias,1600,1435,4.24,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+kennedy_xv_A_1,kennedy_xv,Av. Pres. Kennedy,Praça Zacarias → Alameda Dr. Muricy,1600,1840,5.79,False,sintético — contagem ilustrativa no estilo URBS/IPPUC
+kennedy_xv_A_2,kennedy_xv,Av. Pres. Kennedy,Alameda Dr. Muricy → Praça Zacarias,1600,1614,0.35,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+kennedy_muricy_A_1,kennedy_muricy,Av. Pres. Kennedy,Praça Zacarias → Alameda Dr. Muricy,1600,1549,1.29,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+kennedy_muricy_A_2,kennedy_muricy,Av. Pres. Kennedy,Alameda Dr. Muricy → Praça Zacarias,1600,1758,3.86,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+floriano_mariano_A_1,floriano_mariano,Av. Mal. Floriano Peixoto,Praça Tiradentes → Praça Zacarias,1300,1279,0.58,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+floriano_mariano_A_2,floriano_mariano,Av. Mal. Floriano Peixoto,Praça Zacarias → Praça Tiradentes,1300,1084,6.26,False,sintético — contagem ilustrativa no estilo URBS/IPPUC
+xv_floriano_A_1,xv_floriano,Av. Mal. Floriano Peixoto,Praça Tiradentes → Praça Zacarias,1300,1349,1.35,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+xv_floriano_A_2,xv_floriano,Av. Mal. Floriano Peixoto,Praça Zacarias → Praça Tiradentes,1300,1277,0.64,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+floriano_kennedy_B_1,floriano_kennedy,Av. Mal. Floriano Peixoto,Praça Tiradentes → Praça Zacarias,1300,1278,0.61,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+floriano_kennedy_B_2,floriano_kennedy,Av. Mal. Floriano Peixoto,Praça Zacarias → Praça Tiradentes,1300,1331,0.85,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+muricy_perneta_A_1,muricy_perneta,Alameda Dr. Muricy / Martim Afonso,Av. Pres. Kennedy → Av. Mário Tourinho,1100,1056,1.34,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+muricy_perneta_A_2,muricy_perneta,Alameda Dr. Muricy / Martim Afonso,Av. Mário Tourinho → Av. Pres. Kennedy,1100,1019,2.49,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+tourinho_mariano_B_1,tourinho_mariano,Rua Mariano Torres,Praça Tiradentes → Av. Mário Tourinho,950,1002,1.66,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
+tourinho_mariano_B_2,tourinho_mariano,Rua Mariano Torres,Av. Mário Tourinho → Praça Tiradentes,950,920,0.98,True,sintético — contagem ilustrativa no estilo URBS/IPPUC
